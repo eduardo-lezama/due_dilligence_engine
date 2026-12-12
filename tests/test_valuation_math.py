@@ -32,6 +32,15 @@ def test_effective_tax_rate_multi_defaults_and_clamp():
     assert MARGINAL_TAX_RATE == 0.25
 
 
+def test_effective_tax_rate_multi_net_tax_benefit_is_not_a_perpetual_rate():
+    # EC-113 (VICR FY2023-25): tax −24.0 (liberación de valuation allowance) + 4.3 + 6.6 = −13.1 sobre
+    # pretax 94.6 + 10.5 + 60.2 = 165.3 → −7.9 %. Antes el clamp lo dejaba en 0 % y el DCF capitalizaba
+    # un tipo nulo a perpetuidad; un beneficio fiscal neto no es el tipo normal → default 25 %.
+    assert effective_tax_rate_multi([-24.0, 4.3, 6.6], [94.6, 10.5, 60.2]) == pytest.approx(0.25)
+    # Un tipo bajo pero positivo es dato real (créditos de I+D, jurisdicción) y se respeta: 3/100 = 3 %.
+    assert effective_tax_rate_multi([3.0], [100.0]) == pytest.approx(0.03)
+
+
 def test_valuation_math_reexports_canonical_tax_functions():
     """Un hecho = un lugar: valuation_math re-exporta, no redefine (revisión adversarial)."""
     from due_diligence.agents import valuation_math
@@ -241,3 +250,25 @@ def test_describe_wacc_is_human_readable():
     s = describe_wacc(compute_wacc(0.092, 0.06, 0.25, 1_500e6, 500e6,
                                    cost_of_equity_source="CAPM", cost_of_debt_source="synthetic A+"))
     assert "Ke 9.2%" in s and "× 75%" in s and "Kd 6.0%" in s and "(1−25%)" in s and "= 8.0%" in s
+
+
+def test_canonical_tax_rate_measures_pretax_without_impairments():
+    # EC-114 (OC-like): pretax 100 + 300 + 300 = 700, impuesto 140 + 75 + 75 = 290 → 41 % con el deterioro
+    # de fondo de comercio (no desgrava) dentro. Sin él: 290 / (700 + 460) = 25 %.
+    from due_diligence.agents.valuation import _canonical_tax_rate
+    from due_diligence.schemas.base import FinancialsReport, MetricValue
+
+    def mv(v, p):
+        return MetricValue(value=v, unit="USD", period=p, source="XBRL")
+    years = ["FY2025", "FY2024", "FY2023"]
+    fin = FinancialsReport(
+        ticker="T", cik="1", as_of_date="2025-12-31", source_filing="10-K FY2025", revenue=[], gross_profit=[], operating_income=[],
+        net_income=[], operating_cash_flow=[], capex=[], free_cash_flow=[],
+        total_assets=mv(1.0, "FY2025"), total_debt=mv(0.0, "FY2025"), cash_and_equivalents=mv(0.0, "FY2025"),
+        income_tax=[mv(t, y) for t, y in zip((140.0, 75.0, 75.0), years)],
+        pretax_income=[mv(p, y) for p, y in zip((100.0, 300.0, 300.0), years)],
+        impairment_charges=[mv(460.0, "FY2025")],
+    )
+    rate, source = _canonical_tax_rate(fin)
+    assert rate == pytest.approx(290 / 1160)
+    assert source.startswith("effective Σtax/Σpretax")

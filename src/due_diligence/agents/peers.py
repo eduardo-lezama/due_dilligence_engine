@@ -102,12 +102,12 @@ def _build_peer_valuations(reports: list) -> list[PeerValuation]:
         period = rep.roic_series[0].period
 
         try:
-            mkt = PolygonAdapter.fetch_market_data(rep.ticker)
+            # Solo la capitalización: precio y rango de 52 semanas del comparable no se usan (evita los 429).
+            market_cap: float | None = PolygonAdapter.fetch_market_cap(rep.ticker)
         except Exception as exc:
             log.warning("peer_valuation_polygon_failed", peer=rep.ticker, error=str(exc))
             result.append(PeerValuation(ticker=rep.ticker, roic=roic, period=period, no_market_data=True))
             continue
-        market_cap: float | None = mkt.get("market_cap")
 
         if market_cap is None or market_cap <= 0:
             result.append(PeerValuation(

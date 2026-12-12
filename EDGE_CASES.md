@@ -863,3 +863,33 @@ Formato corto desde el bloque B: síntoma → causa → fix. El commit se locali
   - `tools/news_relevance.py` filtra de forma determinista: el ticker como token sensible a mayúsculas, o el nombre de la empresa (con mayúscula si es de una palabra); descarta volcados de menú;
   - el recuento descartado se loguea y se muestra ("N unrelated items filtered out").
   - Tests con cadenas reales de los informes: CALM 9 → 3 noticias de Tavily, AAPL 5 → 2.
+
+## Análisis reales 2026-12-10 (CGNX, ACMR, VICR, ASML)
+
+### EC-113 — Un beneficio fiscal neto se capitalizaba como tipo 0 % (VICR)
+- **Síntoma**: VICR, "tax rate 0.0% (effective Σtax/Σpretax)" en el DCF y ROIC FY2025 del 27,4 %.
+- **Causa**: FY2025 lleva una liberación de valuation allowance (impuesto −24 M sobre pretax 94,6 M). La suma de 3 años salía negativa y el clamp `[0, 0.5]` la dejaba en 0 %: el DCF suponía no pagar impuestos a perpetuidad y el NOPAT anual (ROIC) igualaba al EBIT.
+- **Fix**: `effective_tax_rate` y `effective_tax_rate_multi` usan el 25 % por defecto cuando el impuesto (del año o de la ventana) es negativo, igual que con pretax ≤ 0. El origen del tipo lo dice en el informe. Un tipo bajo pero positivo se respeta. VICR: ROIC FY2025 27,4 % → 20,6 %, incremental 163 % → 105 %; el DCF no cambia de forma material (base en margen FCFF mediano de 10 años).
+
+### Revisado sin bug — precio de entrada de ACMR igual al precio
+- El precio de entrada ($40.28) coincidía con la cotización y el DCF ($40.13) quedaba por debajo. No es un error: la rentabilidad esperada es un **coste del capital propio (Ke)**, no un WACC. Ke 10 % equivale a WACC 9,48 %, y checkpoint 2 redondea el WACC a 9,5 %, de ahí los $0.15 de diferencia. La coincidencia con el precio es real (rentabilidad 10,01 %).
+
+### EC-114 — Un deterioro contable se leía como pérdida de rentabilidad operativa (OC)
+- **Síntoma**: OC FY2025, ROIC 1,9 %, ROIC incremental −69 %, EV/EBIT 42×, tipo efectivo 37 % y cobertura de intereses 1,4× (rating sintético B−, Kd 11,4 %). El Value Expert concluyó "colapso de la productividad del capital".
+- **Causa**: 1.174 M$ de deterioro de fondo de comercio e intangibles (Masonite) dentro de un EBIT de 360 M$. El fondo de comercio no desgrava, y por eso también inflaba el tipo efectivo.
+- **Fix**: `xbrl_extract.resolve_impairments` + `normalize_impairments` en `build_raw` (ADR-046). Cada deterioro sale de su año y la media de la ventana se carga en todos (suma conservada): un cargo puntual apenas pesa y uno recurrente queda como coste. Una primera versión que lo sumaba de vuelta entero relanzó OC como BUY con EPV $163 pese a tener deterioros en 4 de 6 años. Para evitar el doble conteo, el máximo entre los componentes disjuntos y los agregados; verificado con KHC (agregados = componentes) y OC (solo componentes). Tipo efectivo sobre pretax + deterioro. OC: ROIC 10,5 %, tipo 22,7 %, EV/EBIT 11,5×, EPV $119. KHC: ROIC 1,2 %. AAPL, CGNX y ACMR sin cambios.
+
+### EC-115 — El ROIC desaparecía en silencio en negocios con más caja que capital (NTAP, QLYS, AAPL)
+- **Síntoma**: el informe de NTAP no tenía fila de ROIC; QLYS solo tenía 2 años; la "mediana de 5 años" de AAPL mezclaba FY2017 con FY2025–26.
+- **Causa**: con capital invertido ≤ 5 % de los activos, `invested_capital` devuelve None (el ROIC no es medible) y el año se omitía sin aviso; la mediana tomaba las 5 primeras entradas de la serie, no los 5 últimos ejercicios.
+- **Fix**: `FinancialsReport.roic_not_meaningful` y la fila "ROIC not meaningful" en `report_facts.quality_section` (la ve también el Expert), que lo explica como señal de calidad; mediana dentro de la ventana de 5 ejercicios.
+
+### EC-116 — Aviso falso de "base en pico cíclico" en empresas que crecen (QLYS)
+- **Síntoma**: QLYS, que crece un 13 % anual de forma constante, con "Cyclical peak base: current revenue is 1.2x the historical median".
+- **Causa**: se comparaba con la mediana de 5 años; con un crecimiento de más de un ~7 % anual el último año supera siempre 1,15× la mediana.
+- **Fix**: `utils.periods.latest_vs_trend`: ventas del último año frente a su propia recta log-lineal de ≤ 10 años (el mismo ajuste que el g1, `_log_linear_fit` compartido).
+
+### EC-117 — FRED caído: todos los WACC con el tipo sin riesgo de mayo
+- **Síntoma** (2026-12-11): el WACC sugerido bajó 0,7–0,8 pp en todas las empresas (CGNX 10 % → 9,2 %) sin ningún cambio en sus datos.
+- **Causa**: FRED dio timeouts de 20 s de forma persistente y el sistema cayó al 4,2 % estático ("as of 2026-05"), frente al 4,93 % real. Era visible en el desglose del WACC, pero cambiaba los precios de entrada de toda la sesión.
+- **Fix**: `tools/treasury.py`, el CSV diario del Tesoro (fuente original de DGS10, sin clave) como segunda fuente en `market.fetch_risk_free_rate`, con la fuente en el `MetricValue`. El estático queda solo si fallan las dos.

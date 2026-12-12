@@ -193,6 +193,7 @@ def test_effective_tax_rate_per_year_rules():
     assert xe.effective_tax_rate(80.0, 100.0) == 0.5        # clamp
     assert xe.effective_tax_rate(5.0, -10.0) == 0.25        # pretax <= 0 → default
     assert xe.effective_tax_rate(None, 100.0) == 0.25
+    assert xe.effective_tax_rate(-24.0, 94.6) == 0.25    # EC-113: beneficio fiscal (VICR FY2025) → default, no 0 %
 
 
 def test_effective_tax_rate_multi_aggregates_three_years():
@@ -944,3 +945,75 @@ def test_build_raw_surfaces_derived_ebit_flag():
                        cf_df=cf, facts=FakeFacts(), shares_outstanding=10.0)
     assert [i["value"] for i in raw["annual"]["operating_income"]] == [100.0, 90.0]
     assert any("EC-107" in f for f in raw["data_quality_flags"])
+
+
+# --------------------------------------------------------------------------- #
+# EC-114 — deterioros (impairments) sumados de vuelta al EBIT
+# Patrones reales de companyfacts (2026-12-11): KHC publica los agregados Y los componentes
+# (AssetImpairmentCharges = GoodwillAndIntangibleAssetImpairment = fondo de comercio + intangibles);
+# OC publica solo componentes (fondo de comercio 1.135 + intangibles 39 en FY2025; tangibles 483 en FY2024).
+# --------------------------------------------------------------------------- #
+
+def test_impairments_khc_like_aggregates_are_not_double_counted():
+    facts = FakeFacts({("GoodwillImpairmentLoss", "FY2025"): 6734.0,
+                       ("ImpairmentOfIntangibleAssetsExcludingGoodwill", "FY2025"): 2572.0,
+                       ("ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill", "FY2025"): 2561.0,
+                       ("GoodwillAndIntangibleAssetImpairment", "FY2025"): 9306.0,
+                       ("AssetImpairmentCharges", "FY2025"): 9306.0})
+    series = xe.resolve_impairments((), facts, ["FY2025"])
+    # max(componentes disjuntos 6734 + 2572 = 9306, agregados 9306) = 9306: nunca 18.612 ni 21.173.
+    assert [(i["period"], i["value"]) for i in series] == [("FY2025", 9306.0)]
+
+
+def test_impairments_oc_like_components_are_summed_and_zero_years_dropped():
+    facts = FakeFacts({("GoodwillImpairmentLoss", "FY2025"): 1135.0,
+                       ("ImpairmentOfIntangibleAssetsExcludingGoodwill", "FY2025"): 39.0,
+                       ("TangibleAssetImpairmentCharges", "FY2024"): 483.0,
+                       ("GoodwillImpairmentLoss", "FY2023"): 0.0})
+    series = xe.resolve_impairments((), facts, ["FY2025", "FY2024", "FY2023"])
+    assert [(i["period"], i["value"]) for i in series] == [("FY2025", 1174.0), ("FY2024", 483.0)]
+    assert "GoodwillImpairmentLoss" in series[0]["source"]
+
+
+def test_impairments_intangible_subcomponents_only_when_total_is_absent():
+    # Sin el total de intangibles: indefinidos + definidos (son disjuntos). Con el total, solo el total.
+    facts = FakeFacts({("ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill", "FY2025"): 10.0,
+                       ("ImpairmentOfIntangibleAssetsFinitelived", "FY2025"): 5.0})
+    assert xe.resolve_impairments((), facts, ["FY2025"])[0]["value"] == 15.0
+
+
+def test_normalize_impairments_spreads_a_one_off_charge_over_the_window():
+    """Un deterioro se quita del año en que cae y su MEDIA de la ventana se carga en todos los años:
+    la suma del EBIT de la ventana no cambia (Damodaran: cargos "extraordinarios" normalizados)."""
+    ebit = [{"value": 360e6, "period": "FY2025", "source": "OperatingIncomeLoss"},
+            {"value": 900e6, "period": "FY2024", "source": "OperatingIncomeLoss"},
+            {"value": 900e6, "period": "FY2023", "source": "OperatingIncomeLoss"},
+            {"value": 900e6, "period": "FY2022", "source": "OperatingIncomeLoss"}]
+    imps = [{"value": 1174e6, "period": "FY2025", "source": "GoodwillImpairmentLoss"},
+            {"value": 50e6, "period": "FY2015", "source": "AssetImpairmentCharges"}]   # fuera de la ventana
+    out, flags = xe.normalize_impairments(ebit, imps)
+    # media = 1.174 / 4 años = 293,5 → FY2025: 360 + 1.174 − 293,5 = 1.240,5; resto: 900 − 293,5 = 606,5
+    assert [(i["period"], round(i["value"] / 1e6, 1)) for i in out] == [
+        ("FY2025", 1240.5), ("FY2024", 606.5), ("FY2023", 606.5), ("FY2022", 606.5)]
+    assert sum(i["value"] for i in out) == pytest.approx(sum(i["value"] for i in ebit))
+    assert all("impairments normalized" in i["source"] for i in out)
+    # Importes con el formateador único del proyecto (EC-14): nunca un /1e9 a mano.
+    assert len(flags) == 1 and "FY2025 $1.2B" in flags[0] and "$294M a year" in flags[0]
+    assert "FY2015" not in flags[0]
+
+
+def test_normalize_impairments_makes_a_serial_impairer_pay_a_recurring_cost():
+    """OC-like: deterioros en 3 de 4 años → la media (≈ 437 M$) es un coste operativo de todos los años."""
+    ebit = [{"value": v, "period": f"FY{y}", "source": "OperatingIncomeLoss"}
+            for y, v in ((2025, 360e6), (2024, 1127e6), (2023, 1812e6), (2022, 1714e6))]
+    imps = [{"value": v, "period": f"FY{y}", "source": "x"} for y, v in ((2025, 1174e6), (2024, 483e6), (2022, 96e6))]
+    out, _ = xe.normalize_impairments(ebit, imps)
+    avg = (1174e6 + 483e6 + 96e6) / 4
+    assert out[2]["value"] == pytest.approx(1812e6 - avg)      # el año sin deterioro también lo paga
+    assert out[0]["value"] == pytest.approx(360e6 + 1174e6 - avg)
+
+
+def test_normalize_impairments_without_impairments_in_the_window_is_identity():
+    ebit = [{"value": 100.0, "period": "FY2025", "source": "OperatingIncomeLoss"}]
+    assert xe.normalize_impairments(ebit, []) == (ebit, [])
+    assert xe.normalize_impairments(ebit, [{"value": 5.0, "period": "FY2010", "source": "x"}]) == (ebit, [])

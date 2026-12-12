@@ -21,6 +21,8 @@ from typing import Any, Protocol
 import pandas as pd
 import structlog
 
+from due_diligence.utils.formatting import fmt_usd
+
 log = structlog.get_logger()
 
 
@@ -553,33 +555,117 @@ def resolve_operating_income(inc_df: pd.DataFrame, facts: FactsLookup, labels: l
 
 
 # --------------------------------------------------------------------------- #
+# Deterioros (impairments): EBIT normalizado (EC-114)
+# --------------------------------------------------------------------------- #
+# Un deterioro es un cargo contable sin caja: reconoce que una inversión pasada (casi siempre una
+# adquisición) vale menos. Si es puntual, es una partida no operativa (Koller, McKinsey "Valuation");
+# si se repite, es un coste del modelo de negocio: por eso se normaliza por su media (normalize_impairments). Dejarlo dentro del EBIT deforma TODO lo que se calcula sobre él (OC FY2025: 1.174 M$
+# de deterioro sobre 360 M$ de EBIT → ROIC 1,9 %, EV/EBIT 42×, cobertura 1,4× → rating sintético B−).
+# El FCFF no se ve afectado: parte del flujo operativo, donde el cargo ya se suma de vuelta.
+#
+# Doble conteo: los filers publican agregados y componentes a la vez (KHC: AssetImpairmentCharges =
+# GoodwillAndIntangibleAssetImpairment = fondo de comercio + intangibles). Por eso el importe del año es
+# el MÁXIMO entre la suma de componentes DISJUNTOS y cada agregado, nunca la suma de todo.
+_IMPAIRMENT_COMPONENTS: tuple[tuple[str, ...], ...] = (
+    ("GoodwillImpairmentLoss",),
+    # Intangibles: el total; si falta, sus dos partes disjuntas (vida indefinida + definida).
+    ("ImpairmentOfIntangibleAssetsExcludingGoodwill",),
+    ("TangibleAssetImpairmentCharges",),
+)
+_INTANGIBLE_PARTS = ("ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill",
+                     "ImpairmentOfIntangibleAssetsFinitelived")
+_IMPAIRMENT_AGGREGATES = ("GoodwillAndIntangibleAssetImpairment", "AssetImpairmentCharges")
+
+
+def resolve_impairments(dfs: tuple[pd.DataFrame, ...], facts: FactsLookup,
+                        labels: list[str]) -> list[dict]:
+    """Deterioro total por año (EC-114): max(suma de componentes disjuntos, cada agregado).
+
+    Componentes: fondo de comercio + intangibles (o sus partes) + activos tangibles. Agregados:
+    `GoodwillAndIntangibleAssetImpairment`, `AssetImpairmentCharges` (suele vivir en el estado de flujos).
+    Solo años con importe > 0; `source` lista los conceptos usados. Devuelve la serie desc por año.
+    """
+    def per_year(concept: str) -> dict[str, float]:
+        return {i["period"]: i["value"] for i in merge_annual((concept,), dfs, facts, labels)
+                if i["value"] is not None and i["value"] > 0}
+
+    components = {c[0]: per_year(c[0]) for c in _IMPAIRMENT_COMPONENTS}
+    parts = [per_year(c) for c in _INTANGIBLE_PARTS]
+    aggregates = {c: per_year(c) for c in _IMPAIRMENT_AGGREGATES}
+    intangible_total = "ImpairmentOfIntangibleAssetsExcludingGoodwill"
+
+    out: list[dict] = []
+    for label in labels:
+        used = {c: v[label] for c, v in components.items() if label in v}
+        if intangible_total not in used:   # el total manda; las partes solo si falta (no se suman ambos)
+            used |= {c: p[label] for c, p in zip(_INTANGIBLE_PARTS, parts) if label in p}
+        candidates = [(sum(used.values()), " + ".join(used))] if used else []
+        candidates += [(v[label], c) for c, v in aggregates.items() if label in v]
+        if candidates:
+            value, source = max(candidates, key=lambda c: c[0])
+            out.append({"value": value, "period": label, "source": source})
+    return out
+
+
+def normalize_impairments(ebit: list[dict], impairments: list[dict]) -> tuple[list[dict], list[str]]:
+    """EBIT normalizado (EC-114): cada deterioro sale de su año y su MEDIA de la ventana entra en todos.
+
+    Por qué la media y no sumar de vuelta sin más: un cargo "no recurrente" que se repite es un coste
+    operativo (OC: deterioros en 4 de 6 años). Damodaran normaliza los cargos extraordinarios repartiendo
+    su media; así un deterioro único apenas pesa (1/10 por año en 10 años) y un adquirente que amortiza
+    en serie paga un coste permanente. La suma del EBIT de la ventana se conserva: nada se borra.
+
+    Ventana = los años de la propia serie de EBIT (≤ 10); los deterioros de años sin EBIT no cuentan.
+    Año a año por etiqueta FY. Cada `source` lo marca y un flag visible lista importes y media, para que
+    informe y Value Expert sepan que el EBIT no es el reportado. Sin deterioros en la ventana → intacta.
+    """
+    periods = {item["period"] for item in ebit}
+    imp_by = {i["period"]: i["value"] for i in impairments if i["period"] in periods}
+    if not imp_by:
+        return ebit, []
+    avg = sum(imp_by.values()) / len(ebit)
+    out = [{**item, "value": item["value"] + imp_by.get(item["period"], 0.0) - avg,
+            "source": f"{item['source']} (impairments normalized)"} for item in ebit]
+    listed = ", ".join(f"{p} {fmt_usd(v)}" for p, v in sorted(imp_by.items(), reverse=True))
+    return out, [f"operating income (EBIT) normalized for impairment charges ({listed}): each charge is "
+                 f"removed from its year and the {len(ebit)}-year average ({fmt_usd(avg)} a year) is charged to "
+                 "every year, so one-off write-downs do not distort ROIC, EV/EBIT, coverage and EPV while "
+                 "recurring ones remain an operating cost (EC-114)"]
+
+
+# --------------------------------------------------------------------------- #
 # Tipo impositivo canónico (revisión adversarial: UNA sola definición)
 # --------------------------------------------------------------------------- #
 
 def effective_tax_rate(tax: float | None, pretax: float | None) -> float:
-    """Tasa efectiva del AÑO: tax/pretax con clamp [0, 0.5]; 0.25 si falta o pretax <= 0.
+    """Tasa efectiva del AÑO: tax/pretax con techo 0.5; 0.25 si falta, pretax <= 0 o tax < 0.
 
-    El clamp evita distorsiones por DTA/DTL o años con impuesto negativo; el 0.25
-    es el marginal US aproximado (federal 21 % + estatal) cuando no es calculable.
+    El techo evita distorsiones por DTA/DTL; el 0.25 es el marginal US aproximado (federal 21 % +
+    estatal) cuando no es calculable. EC-113: un impuesto negativo (liberación de valuation
+    allowance) no es un tipo 0 %: con 0 % el NOPAT del año = EBIT e infla el ROIC (VICR FY2025).
     """
-    if tax is None or pretax is None or pretax <= 0:
+    if tax is None or pretax is None or pretax <= 0 or tax < 0:
         return 0.25
-    return max(0.0, min(tax / pretax, 0.5))
+    return min(tax / pretax, 0.5)
 
 
 def effective_tax_rate_multi(taxes: list[float], pretaxes: list[float], years: int = 3) -> float:
     """Σtax/Σpretax sobre hasta `years` ejercicios alineados por posición (index 0 = latest).
 
     Agregar suaviza efectos puntuales (remedición TCJA, liberación de valuation
-    allowance). Clamp [0, 0.5]; 0.25 si Σpretax ≤ 0 o no hay datos.
+    allowance). Clamp (0, 0.5]; 0.25 si Σpretax ≤ 0, si Σtax < 0 o si no hay datos.
     Canónica para FCFF, ROIC y Kd (el Bloque C la re-exporta desde valuation_math).
     """
     # zip aceptado: el llamador pasa dos series con las mismas etiquetas FY (index 0 = latest).
     pairs = [(t, p) for t, p in zip(taxes[:years], pretaxes[:years]) if t is not None and p is not None]
     total_pretax = sum(p for _, p in pairs)
-    if not pairs or total_pretax <= 0:
+    total_tax = sum(t for t, _ in pairs)
+    # EC-113: un beneficio fiscal NETO en la ventana (liberación de valuation allowance, VICR FY2025
+    # −24 M) no es un tipo que dure: el DCF lo capitalizaría a perpetuidad como tipo 0 %. Se usa el
+    # default, igual que con pretax ≤ 0. Un tipo bajo pero positivo sí es dato y se respeta.
+    if not pairs or total_pretax <= 0 or total_tax < 0:
         return 0.25
-    return max(0.0, min(sum(t for t, _ in pairs) / total_pretax, 0.5))
+    return min(total_tax / total_pretax, 0.5)
 
 
 # --------------------------------------------------------------------------- #
@@ -1058,7 +1144,11 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
                                                  "basic weighted shares")
     flags += diluted_split_flags + basic_split_flags
     operating_income, operating_income_flags = resolve_operating_income(inc_df, facts, labels)
-    flags += operating_income_flags
+    # EC-114: EBIT normalizado sin deterioros. Se ajusta aquí, en la frontera, para que TODOS los
+    # consumidores (ROIC, EV/EBIT, cobertura, EPV, ciclicidad, comparables) vean el mismo EBIT.
+    impairments = resolve_impairments(dfs, facts, labels)
+    operating_income, impairment_flags = normalize_impairments(operating_income, impairments)
+    flags += operating_income_flags + impairment_flags
     if flags:
         log.warning("balance_data_quality_flags", ticker=ticker, flags=flags)
 
@@ -1098,7 +1188,8 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
         "annual": {
             "revenue": revenue,  # ya rellenado arriba (rejilla de etiquetas)
             "gross_profit": fill(annual_series(inc_df, ("GrossProfit",))),
-            "operating_income": operating_income,  # EC-107: reportado por año; huecos derivados de pretax
+            "operating_income": operating_income,  # EC-107 (huecos derivados) + EC-114 (sin deterioros)
+            "impairment_charges": impairments,     # EC-114: lo sumado de vuelta; ajusta también el tipo efectivo
             "net_income": resolve_net_income(inc_df, facts, labels),  # EC-103: año a año, ProfitLoss
             "operating_cash_flow": merge_annual(OCF_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año
             "capex": merge_annual(CAPEX_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año

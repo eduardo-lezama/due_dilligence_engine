@@ -45,6 +45,7 @@ from due_diligence.schemas.reports import MarketReport
 from due_diligence.tools.edgar import EdgarEventsAdapter
 from due_diligence.tools.finnhub import FinnhubAdapter, format_news_for_prompt
 from due_diligence.tools.fred import FredAdapter
+from due_diligence.tools.treasury import TreasuryAdapter
 from due_diligence.tools.news_relevance import filter_relevant_news
 from due_diligence.tools.polygon import PolygonAdapter
 from due_diligence.tools.tavily import TavilyAdapter, format_tavily_for_prompt
@@ -176,17 +177,25 @@ def market_agent(state: AnalysisState) -> dict:
 
 
 def fetch_risk_free_rate() -> MetricValue | None:
-    """Tipo del bono a 10 años de FRED como MetricValue (unidad "%"), o None si FRED no responde.
+    """Tipo del bono a 10 años como MetricValue (unidad "%"): FRED DGS10 y, si no responde, el Tesoro.
 
-    No es un fallback silencioso: None hace que suggest_wacc use el Rf estático y lo escriba en el
-    desglose del WACC ("static default, FRED unavailable"), visible en el checkpoint 2 y el informe.
+    EC-117: FRED cayó el 2026-12-11 y el WACC de todas las empresas pasó al 4,2 % estático de mayo. El
+    Tesoro es la fuente original de la misma serie (segunda fuente primaria). `source` dice cuál se usó.
+    No es un fallback silencioso: si las dos fallan, None hace que suggest_wacc use el Rf estático y lo
+    escriba en el desglose del WACC ("static default, FRED unavailable"), visible en checkpoint 2 e informe.
     """
-    try:
-        r = FredAdapter.parse_latest_rate(FredAdapter.fetch_raw("DGS10"))
-    except Exception as e:  # red/formato externos: se degrada con aviso, nunca se inventa un tipo
-        log.warning("risk_free_rate_unavailable", error=f"{type(e).__name__}: {e}")
-        return None
-    return MetricValue(value=r["value_pct"], unit="%", period=r["date"], source=f"FRED {r['series_id']}")
+    sources = (
+        ("FRED DGS10", lambda: FredAdapter.parse_latest_rate(FredAdapter.fetch_raw("DGS10"))),
+        ("US Treasury 10y par yield", lambda: TreasuryAdapter.parse_latest_10y(TreasuryAdapter.fetch_raw())),
+    )
+    for label, read in sources:
+        try:
+            r = read()
+        except Exception as e:  # red/formato externos: se prueba la siguiente fuente, nunca se inventa un tipo
+            log.warning("risk_free_rate_unavailable", source=label, error=f"{type(e).__name__}: {e}")
+            continue
+        return MetricValue(value=r["value_pct"], unit="%", period=r["date"], source=label)
+    return None
 
 
 def _to_mv(value: float | None, unit: str, period: str) -> MetricValue | None:

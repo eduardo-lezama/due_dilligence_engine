@@ -59,6 +59,8 @@ _ALLOWLIST = {
     "preferred_stock": _FCFF_BLOCK_C + " (net claims)",
     "income_tax": _FCFF_BLOCK_C + " (tipo impositivo canónico)",
     "pretax_income": _FCFF_BLOCK_C + " (tipo impositivo canónico)",
+    "impairment_charges": "EC-114: insumo del tipo canónico y del ROIC (pretax sin deterioros); el informe ve "
+                          "el ajuste por el flag de data_quality_flags",
     "finance_lease_principal_payments": _FCFF_BLOCK_C,
     "long_term_investments": _FCFF_BLOCK_C + " (bridge EV→equity)",
     "equity_method_investments": _FCFF_BLOCK_C + " (bridge, sumado aparte con flag)",

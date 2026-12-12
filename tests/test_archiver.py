@@ -640,11 +640,38 @@ def test_quality_section_carries_the_accounting_scores():
         beneish_m=ScoreResult(name="Beneish M-score", period="FY2025 vs FY2024", reading="n/a — missing: sga FY2025"),
         sloan_accruals=ScoreResult(name="Sloan accruals", value=-0.019, period="FY2025", reading="-1.9% of assets"))
     fin = type("F", (), {"accounting_scores": s, "roic_series": [], "incremental_roic": None, "free_cash_flow": [],
-                         "net_income": [], "diluted_shares": []})()
+                         "net_income": [], "diluted_shares": [], "roic_not_meaningful": []})()
     rows = dict(quality_section(fin).rows)
     assert rows["Piotroski F-score"] == "8/9 — strong (8–9) (FY2025 vs FY2024)"
     assert rows["Beneish M-score"].startswith("n/a — missing: sga FY2025")
     assert "n/m — book equity ≤ 0" in rows["Altman Z''"]
+
+
+def _quality_fin(roic, not_meaningful=()):
+    from due_diligence.schemas.base import MetricValue
+    series = [MetricValue(value=v, unit="ratio", period=p, source="calculated") for p, v in roic]
+    return type("F", (), {"accounting_scores": None, "roic_series": series, "incremental_roic": None,
+                         "free_cash_flow": [], "net_income": [], "diluted_shares": [],
+                         "roic_not_meaningful": list(not_meaningful)})()
+
+
+def test_quality_section_roic_median_stays_inside_the_last_five_fiscal_years():
+    """EC-115 (AAPL): la serie era FY2026, FY2025, FY2017 (años intermedios n/m) y la "mediana de 5 años"
+    mezclaba FY2017. Solo cuentan los ejercicios de la ventana de 5 años que acaba en el último."""
+    from due_diligence.agents.report_facts import quality_section
+    rows = dict(quality_section(_quality_fin([("FY2026", 2.68), ("FY2025", 2.72), ("FY2017", 0.20)],
+                                             [f"FY{y}" for y in range(2024, 2017, -1)])).rows)
+    assert rows["ROIC (latest / 5y median)"] == "268.0% (FY2026) / 270.0%"
+    assert "FY2024" in rows["ROIC not meaningful"] and "FY2018" in rows["ROIC not meaningful"]
+    assert "invested capital" in rows["ROIC not meaningful"]
+
+
+def test_quality_section_says_why_there_is_no_roic_at_all():
+    """NTAP-like: ningún año medible → la fila lo explica en vez de desaparecer."""
+    from due_diligence.agents.report_facts import quality_section
+    rows = dict(quality_section(_quality_fin([], ["FY2026", "FY2025"])).rows)
+    assert "ROIC (latest / 5y median)" not in rows
+    assert rows["ROIC not meaningful"].startswith("FY2026, FY2025")
 
 
 def test_changes_since_last_analysis_only_when_the_database_was_queried():

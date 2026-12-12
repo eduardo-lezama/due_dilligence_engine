@@ -50,7 +50,7 @@ from statistics import quantiles
 
 from due_diligence.schemas.reports import DcfScenario, FcffBreakdown, ValuationInput, ValuationReport, PeerValuation
 from due_diligence.utils.formatting import fmt_usd
-from due_diligence.utils.periods import cagr_by_fiscal_years, least_squares_growth
+from due_diligence.utils.periods import cagr_by_fiscal_years, latest_vs_trend, least_squares_growth
 # Aritmética enterprise pura (ADR-033): este módulo orquesta, valuation_math calcula.
 from due_diligence.agents.valuation_math import (
     BETA_DEFAULT,
@@ -89,6 +89,9 @@ _MIN_NEAR_TERM_GROWTH = -0.15  # -15% mínimo
 # durante 5 años sin una tesis explícita es optimismo, no historia. El inversor puede superarlo
 # con override (hasta _MAX_NEAR_TERM_GROWTH).
 _MAX_AUTO_GROWTH = 0.15
+# EC-116: umbral del aviso de base en pico — ventas del último año más de un 15 % sobre su propia
+# tendencia log-lineal (el mismo 15 % que antes se aplicaba, mal, sobre la mediana de 5 años).
+_PEAK_ABOVE_TREND = 0.15
 # Años de la base normalizada no cíclica (mediana del margen FCFF): mismos que el EPV (EBIT 5 años).
 _NORMALIZATION_YEARS = 5
 # Bloque B (B1): búsqueda de la rentabilidad implícita del accionista. Por encima del 60 % la cifra
@@ -953,6 +956,11 @@ def _canonical_tax_rate(financials) -> tuple[float, str]:
     if financials is None:
         return effective_tax_rate_multi([], []), "default 25% (no financials)"
     pretax_by = {m.period: m.value for m in financials.pretax_income}
+    # EC-114: pretax sin deterioros, coherente con el EBIT normalizado (un deterioro de fondo de comercio
+    # no desgrava: dentro del pretax inflaba el tipo, OC 37 %). Mismo ajuste que el ROIC (tools/edgar.py).
+    for imp in financials.impairment_charges:
+        if imp.period in pretax_by:
+            pretax_by[imp.period] += imp.value
     pairs = [(m.value, pretax_by[m.period], m.period)
              for m in financials.income_tax if m.period in pretax_by][:3]
     rate = effective_tax_rate_multi([t for t, _, _ in pairs], [p for _, p, _ in pairs])
@@ -960,6 +968,11 @@ def _canonical_tax_rate(financials) -> tuple[float, str]:
         return rate, "default 25% (income tax / pretax income unavailable)"
     if sum(p for _, p, _ in pairs) <= 0:
         return rate, "default 25% (cumulative pretax income ≤ 0)"
+    if sum(t for t, _, _ in pairs) < 0:
+        # EC-113: la procedencia dice por qué no se usa el efectivo (que sería negativo).
+        return rate, ("default 25% (net tax benefit over "
+                      f"{', '.join(per for _, _, per in pairs)}, e.g. a valuation-allowance release: "
+                      "not a normal rate)")
     return rate, f"effective Σtax/Σpretax ({', '.join(per for _, _, per in pairs)})"
 
 
@@ -1687,40 +1700,27 @@ def _cyclical_peak_notes(ticker: str, financials: Optional[FinancialsReport], pa
     """
     P5: Cyclical peak base qualifier.
 
-    Si el revenue más reciente supera la mediana histórica en >15%, el CAGR está
-    anclado a un año boom. Ejemplo: CGNX FY2022 (pico de automatización post-COVID)
-    → CAGR 5y aparece -0.4%, pero desde trough es +9%. El LLM y el usuario deben
-    saber que las proyecciones parten de una base potencialmente elevada.
+    Si las ventas del último año quedan > 15 % por encima de su PROPIA tendencia log-lineal (≤ 10 años,
+    la misma que da el g1), la base puede ser un año de boom y el DCF sobrestimar el crecimiento
+    sostenible. EC-116: antes se comparaba con la mediana de 5 años, y cualquier empresa que crece más
+    de un ~7 % anual queda 1,15× sobre su mediana sin ningún pico (QLYS, +13 %/año: aviso falso).
     """
     if (
-        financials is not None
-        and financials.revenue is not None
-        and len(financials.revenue) >= 3
-        and params.assumptions.revenue_growth_yr1_pct is None  # no si el usuario ya overrideó
-        and not is_cyclical  # EC-92: la nota de ciclicidad ya lo explica y normaliza la base
+        financials is None
+        or params.assumptions.revenue_growth_yr1_pct is not None  # no si el usuario ya overrideó
+        or is_cyclical  # EC-92: la nota de ciclicidad ya lo explica y normaliza la base
     ):
-        # Ventana de 5 años (T7): con periods=10 la mediana de 10 años cambiaría el aviso en silencio.
-        rev_values = [r.value for r in financials.revenue[:5] if r.value and r.value > 0]
-        if len(rev_values) >= 3:
-            rev_median = sorted(rev_values)[len(rev_values) // 2]
-            rev_latest = rev_values[0]
-            if rev_median > 0 and rev_latest > rev_median * 1.15:
-                peak_ratio = rev_latest / rev_median
-                log.info(
-                    "valuation_cyclical_peak_base_detected",
-                    ticker=ticker,
-                    rev_latest=fmt_usd(rev_latest),
-                    rev_median=fmt_usd(rev_median),
-                    ratio=f"{peak_ratio:.2f}",
-                )
-                return [
-                    f"⚠️ Cyclical peak base: current revenue is {peak_ratio:.1f}x the "
-                    f"historical median of the last {len(rev_values)} years. "
-                    f"The CAGR-derived growth rate may be anchored to a boom year — "
-                    f"forward DCF could overstate sustainable growth. "
-                    f"Consider using a normalized (mid-cycle) revenue base for projections."
-                ]
-    return []
+        return []
+    excess = latest_vs_trend(financials.revenue)
+    if excess is None or excess <= _PEAK_ABOVE_TREND:
+        return []
+    log.info("valuation_cyclical_peak_base_detected", ticker=ticker, above_trend=f"{excess:.1%}")
+    return [
+        f"⚠️ Cyclical peak base: current revenue is {excess:.0%} above its 10-year trend "
+        f"(log-linear fit). The base may be a boom year — "
+        f"forward DCF could overstate sustainable growth. "
+        f"Consider using a normalized (mid-cycle) revenue base for projections."
+    ]
 
 
 def _select_dcf_base(ticker: str, fin: _FinancialInputs, plane: _EnterprisePlane) -> _DcfBase:

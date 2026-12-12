@@ -86,6 +86,31 @@ def test_cyclical_peak_median_uses_latest_five_years():
     assert "Cyclical peak base" not in (rep.dcf_reliability_note or "")
 
 
+def _peak_note(rev):
+    from due_diligence.agents.valuation import valuation_agent
+    from due_diligence.schemas.reports import MarketReport
+    fin = _ten_year_financials(revenue=_series([v * 1e6 for v in rev]),
+                               free_cash_flow=_series([v * 0.2e6 for v in rev]),
+                               operating_income=_series([v * 0.2e6 for v in rev]))
+    market = MarketReport(ticker="TEN", stub=False,
+                          price_current=MetricValue(value=10.0, period="2026-01-01", source="Polygon"),
+                          market_cap=MetricValue(value=400e6, period="2026-01-01", source="Polygon"))
+    return valuation_agent({"ticker": "TEN", "financials": fin, "market": market})["valuation"].dcf_reliability_note or ""
+
+
+def test_cyclical_peak_note_silent_for_a_steady_grower():
+    """EC-116 (QLYS): crecer un 13 % al año pone las ventas 1,2× sobre su mediana de 5 años sin ningún pico.
+    Contra la propia tendencia log-lineal el último año está EN la tendencia → sin aviso."""
+    rev = [100.0 * 1.13 ** (9 - i) for i in range(10)]     # desc: el más reciente primero
+    assert "Cyclical peak base" not in _peak_note(rev)
+
+
+def test_cyclical_peak_note_fires_when_the_latest_year_jumps_above_trend():
+    """Ventas planas en 100 y un último año de 140: 40 % sobre la tendencia → aviso con el porcentaje."""
+    note = _peak_note([140.0] + [100.0] * 9)
+    assert "Cyclical peak base" in note and "above its 10-year trend" in note
+
+
 def test_margins_aligned_by_period_not_position():
     """Critic/Value Expert: margen bruto = GP/Revenue del MISMO año (EC-82), aunque una
     serie tenga hueco. GP sin FY2024 → el margen FY2023 no puede usar el revenue FY2024."""

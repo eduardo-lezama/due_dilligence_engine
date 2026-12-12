@@ -92,6 +92,34 @@ def least_squares_growth(series: list[MetricValue], max_years: int = 10,
     Solo valores > 0 (logaritmo). Returns (g, años entre el punto más antiguo y el más reciente)
     o None con menos de `min_points` puntos válidos.
     """
+    fit = _log_linear_fit(series, max_years, min_points)
+    if fit is None:
+        return None
+    slope, _, y0, y_min = fit
+    return math.exp(slope) - 1, y0 - y_min
+
+
+def latest_vs_trend(series: list[MetricValue], max_years: int = 10, min_points: int = 5) -> float | None:
+    """Cuánto se aparta el último año de su propia tendencia log-lineal: valor / ajustado − 1 (EC-116).
+
+    Un año de boom queda POR ENCIMA de la recta; un negocio que crece de forma constante queda SOBRE ella
+    aunque esté muy por encima de su mediana (QLYS: +13 % anual → 1,2× la mediana de 5 años, residuo ≈ 0).
+    Misma ventana y mismo ajuste que `least_squares_growth` (el g1 del DCF). None sin `min_points` puntos.
+    """
+    fit = _log_linear_fit(series, max_years, min_points)
+    if fit is None:
+        return None
+    slope, intercept, y0, _ = fit
+    latest = next(m.value for m in series if fiscal_year(m.period) == y0 and m.value and m.value > 0)
+    return latest / math.exp(intercept + slope * y0) - 1
+
+
+def _log_linear_fit(series: list[MetricValue], max_years: int,
+                    min_points: int) -> tuple[float, float, int, int] | None:
+    """Recta de mínimos cuadrados ln(v) = a + b·año sobre la ventana que acaba en el último año.
+
+    Returns (b, a, último año, primer año de la ventana) o None (sin etiquetas FY, < min_points, varianza 0).
+    """
     try:
         pts = [(fiscal_year(m.period), m.value) for m in series if m.value is not None and m.value > 0]
     except ValueError:
@@ -108,4 +136,4 @@ def least_squares_growth(series: list[MetricValue], max_years: int = 10,
     if sxx == 0:
         return None
     slope = sum((y - mx) * (v - my) for y, v in pts) / sxx
-    return math.exp(slope) - 1, y0 - min(y for y, _ in pts)
+    return slope, my - slope * mx, y0, min(y for y, _ in pts)

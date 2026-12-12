@@ -259,6 +259,11 @@ class EdgarAdapter:
         # (effective_tax_rate canónica de xbrl_extract: clamp [0, 0.5], 0.25 si no calculable).
         tax_by = {m.period: m.value for m in _mv_list(annual.get("income_tax", []))}
         pretax_by = {m.period: m.value for m in _mv_list(annual.get("pretax_income", []))}
+        # EC-114: el EBIT ya viene sin deterioros; el tipo del año se mide sobre el pretax sin ellos
+        # (mismo ajuste que el tipo canónico de valuation._canonical_tax_rate).
+        for imp in _mv_list(annual.get("impairment_charges", [])):
+            if imp.period in pretax_by:
+                pretax_by[imp.period] += imp.value
         op_inc_list = _mv_list(annual["operating_income"])
         nopat_by = {oi.period: oi.value * (1 - effective_tax_rate(tax_by.get(oi.period), pretax_by.get(oi.period)))
                     for oi in op_inc_list}
@@ -303,6 +308,7 @@ class EdgarAdapter:
 
         # IC por año desde balance_history (raws nuevos). Años sin activos/caja se omiten.
         ic_by: dict[str, float] = {}
+        roic_not_meaningful: list[str] = []   # EC-115: años con datos pero IC no interpretable
         for h in history:
             if h.get("total_assets") is None or h.get("cash") is None:
                 continue
@@ -317,6 +323,8 @@ class EdgarAdapter:
                                    force_operating=force_operating)   # un solo método para toda la serie
             if res:
                 ic_by[h["period"]] = res[0]
+            elif h["period"] in nopat_by:
+                roic_not_meaningful.append(h["period"])
 
         roic_series: list[MetricValue] = []
         for oi in op_inc_list:
@@ -394,6 +402,7 @@ class EdgarAdapter:
             basic_shares_weighted=_mv_opt((annual.get("basic_shares_weighted") or [None])[0], "shares"),
             income_tax=_mv_list(annual.get("income_tax", [])),
             pretax_income=_mv_list(annual.get("pretax_income", [])),
+            impairment_charges=_mv_list(annual.get("impairment_charges", [])),
             finance_lease_principal_payments=_mv_list_abs(annual.get("finance_lease_principal_payments", [])),
             operating_lease_liabilities=_mv_opt(bs.get("operating_lease_liabilities")),
             operating_rou_asset=_mv_opt(bs.get("operating_rou_asset")),
@@ -415,6 +424,7 @@ class EdgarAdapter:
                 else None
             ),
             roic_series=roic_series,
+            roic_not_meaningful=sorted(roic_not_meaningful, key=fiscal_year, reverse=True),
             # A2 (ADR-043): Piotroski, Altman Z'', Beneish y Sloan sobre los mismos estados XBRL.
             accounting_scores=compute_accounting_scores(rows_from_raw(raw)),
             invested_capital=invested_capital_mv,

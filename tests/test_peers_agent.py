@@ -104,8 +104,8 @@ def test_peers_node_injects_peer_roic_into_competitive(mocker):
     mocker.patch("due_diligence.agents.peers.EdgarAdapter.parse_financials", return_value=fake_rep)
     # Mock Polygon to avoid real API calls and MagicMock comparison errors in _build_peer_valuations
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": None},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=None,
     )
 
     competitive = CompetitiveReport(ticker="ACMR", stub=False, moat_classification="narrow")
@@ -283,8 +283,8 @@ def test_build_peer_valuations_computes_ev_ebit_and_fcf_yield(mocker):
     )
 
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": 3_000_000_000_000.0, "price_current": 420.0},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=3_000_000_000_000.0,
     )
 
     result = _build_peer_valuations([fake_rep])
@@ -314,8 +314,8 @@ def test_build_peer_valuations_handles_no_market_cap(mocker):
     ]
 
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": None, "price_current": None},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=None,
     )
 
     result = _build_peer_valuations([fake_rep])
@@ -351,8 +351,8 @@ def test_build_peer_valuations_handles_negative_fcf(mocker):
     )
 
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": 2_000_000_000_000.0},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=2_000_000_000_000.0,
     )
 
     result = _build_peer_valuations([fake_rep])
@@ -389,8 +389,8 @@ def test_build_peer_valuations_handles_nonpositive_ebit(mocker):
     )
 
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": 500_000_000_000.0},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=500_000_000_000.0,
     )
 
     result = _build_peer_valuations([fake_rep])
@@ -427,8 +427,8 @@ def test_peers_node_returns_peer_valuations_in_output(mocker):
     mocker.patch("due_diligence.agents.peers.EdgarAdapter.parse_financials", return_value=fake_rep)
     mocker.patch("due_diligence.agents.peers._get_sic", return_value=("7372", "Software"))
     mocker.patch(
-        "due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-        return_value={"market_cap": 3_000_000_000_000.0},
+        "due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+        return_value=3_000_000_000_000.0,
     )
 
     result = peers_node({"ticker": "AAPL", "peers": ["MSFT"]})
@@ -469,8 +469,8 @@ def test_build_peer_valuations_subtracts_sti_once_via_net_claims(mocker):
     fake_rep.equity_method_investments = None
     fake_rep.minority_interest = None
     fake_rep.preferred_stock = None
-    mocker.patch("due_diligence.agents.peers.PolygonAdapter.fetch_market_data",
-                 return_value={"market_cap": 1_000.0, "price_current": 10.0})
+    mocker.patch("due_diligence.agents.peers.PolygonAdapter.fetch_market_cap",
+                 return_value=1_000.0)
     pv = _build_peer_valuations([fake_rep])[0]
     # EV = 1 000 + 300 − 50 − 100 = 1 150 → EV/EBIT = 11.5 (antes 1 250 → 12.5: STI ignorada)
     assert pv.ev_ebit == pytest.approx(11.5)

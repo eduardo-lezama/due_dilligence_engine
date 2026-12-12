@@ -903,3 +903,16 @@ def test_filing_shares_never_falls_back_to_stale_value():
     out = _filing_shares("v", _tenk(boom=True), _date(2025, 9, 30), _facts(_date(2010, 1, 27), 469e6))
     assert out["shares_outstanding"] is None and out["as_converted_diluted"] is None
     assert "stale" in out["flag"]
+
+
+def test_roic_not_meaningful_years_are_recorded_not_silently_dropped():
+    """EC-115 (NTAP, QLYS, AAPL FY2018–24): con más caja e inversiones que capital, el IC sale ≤ 5 % de los
+    activos y el ROIC no es medible. Antes el año desaparecía en silencio y el informe no decía nada."""
+    from due_diligence.tools.edgar import EdgarAdapter
+    raw = _raw_with_history()
+    for h in raw["balance_history"][2:]:          # FY2023 y FY2022: caja 1.100 > equity + deuda (≈ 900–1.000)
+        h["cash"] = 1100.0
+    r = EdgarAdapter.parse_financials(raw)
+    assert [m.period for m in r.roic_series] == ["FY2025", "FY2024"]
+    assert r.roic_not_meaningful == ["FY2023", "FY2022"]
+    assert EdgarAdapter.parse_financials(_raw_with_history()).roic_not_meaningful == []   # todos medibles

@@ -220,11 +220,22 @@ def quality_section(financials) -> Section:
         return sec
     roic = financials.roic_series or []
     if roic:
-        med = statistics.median([r.value for r in roic[:5]])
-        sec.rows.append(("ROIC (latest / 5y median)", f"{_pct(roic[0].value)} ({roic[0].period}) / {_pct(med)}"))
+        # EC-115: la mediana es de los ejercicios DENTRO de la ventana de 5 años que acaba en el último, no de
+        # las 5 primeras entradas: con años n/m intermedios (AAPL FY2018–24) roic[:5] mezclaba FY2017.
+        window = [r.value for r in roic if fiscal_year(roic[0].period) - fiscal_year(r.period) < 5]
+        sec.rows.append(("ROIC (latest / 5y median)",
+                         f"{_pct(roic[0].value)} ({roic[0].period}) / {_pct(statistics.median(window))}"))
         label, text = roic_trend(roic)
         if label:
             sec.rows.append(("ROIC trend", text))
+    not_meaningful = financials.roic_not_meaningful
+    if not_meaningful:
+        # EC-115: un año sin ROIC medible no desaparece en silencio. Suele ser señal de CALIDAD (el negocio
+        # opera con el dinero de clientes y proveedores, o acumula más caja de la que necesita), no un hueco.
+        sec.rows.append(("ROIC not meaningful",
+                         f"{', '.join(not_meaningful)}: invested capital ≤ 5% of assets (cash and investments "
+                         "exceed equity + debt, or operations are funded by customers and suppliers) — returns "
+                         "on the capital employed are too high to measure, not low"))
     if financials.incremental_roic is not None:
         sec.rows.append(("Incremental ROIC", f"{_pct(financials.incremental_roic.value)} ({financials.incremental_roic.period})"))
     fcf = {m.period: m.value for m in financials.free_cash_flow}

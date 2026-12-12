@@ -136,6 +136,10 @@ class FinancialsReport(BaseModel):
     # --- Tipo impositivo canónico (revisión adversarial): expuestos para effective_tax_rate_multi ---
     income_tax: list[MetricValue] = Field(default_factory=list)
     pretax_income: list[MetricValue] = Field(default_factory=list)
+    # EC-114: deterioros sumados de vuelta al EBIT (operating_income ya viene sin ellos). El tipo
+    # efectivo se calcula sobre pretax + deterioro: un deterioro de fondo de comercio no desgrava y,
+    # si se deja dentro, infla el tipo (OC: 37 %). Fixtures legacy → [] (sin ajuste).
+    impairment_charges: list[MetricValue] = Field(default_factory=list)
     finance_lease_principal_payments: list[MetricValue] = Field(default_factory=list)  # capex equivalente (FCFF)
 
     # ROIC (Return on Invested Capital) — calculado de XBRL, no generado por LLM.
@@ -143,6 +147,9 @@ class FinancialsReport(BaseModel):
     # source: "calculated-avg-ic" / "calculated-end-ic"; fixtures legacy sin balance_history →
     # "calculated-latest-ic" (IC del último año para todos, aproximación previa).
     roic_series: list[MetricValue] = Field(default_factory=list)  # ROIC como ratio (ej: 0.87 = 87%)
+    # EC-115: ejercicios con IC ≤ 5 % de los activos (más caja e inversiones que capital, o negocio
+    # financiado por clientes y proveedores): el ROIC no es medible, pero el año no se omite en silencio.
+    roic_not_meaningful: list[str] = Field(default_factory=list)  # etiquetas FY, desc
     incremental_roic: Optional[MetricValue] = None  # ΔNOPAT/ΔIC ≤3 años, period "FY2022→FY2025"; None = n/m
     # Series de balance por año (mismas etiquetas FY, index 0 = latest). Las consume suggest_wacc (T11).
     total_debt_series: list[MetricValue] = Field(default_factory=list)

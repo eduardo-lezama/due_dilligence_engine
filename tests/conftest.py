@@ -102,7 +102,7 @@ def pytest_configure(config):
     )
     config.addinivalue_line(
         "markers",
-        "real_fred_fetch: no bloquear FredAdapter.fetch_raw (el test mockea urllib o el adaptador)",
+        "real_fred_fetch: no bloquear FredAdapter/TreasuryAdapter.fetch_raw (el test mockea urllib o el adaptador)",
     )
 
 
@@ -144,14 +144,17 @@ def no_live_8k_events(request):
 @pytest.fixture(autouse=True)
 def no_live_fred(request):
     """
-    Bloquea FRED (tipo sin riesgo, A5/ADR-043) por defecto: fetch_raw lanza, así el WACC de todos
-    los tests usa el Rf estático y es determinista. Los tests del adaptador se marcan real_fred_fetch.
+    Bloquea las dos fuentes del tipo sin riesgo por defecto: FRED (A5/ADR-043) y el Tesoro (EC-117).
+    fetch_raw lanza, así el WACC de todos los tests usa el Rf estático y es determinista. Los tests de
+    los adaptadores se marcan real_fred_fetch (y mockean urllib o el adaptador).
     """
     if request.node.get_closest_marker("real_fred_fetch"):
         yield
         return
     with unittest.mock.patch("due_diligence.tools.fred.FredAdapter.fetch_raw",
-                             side_effect=RuntimeError("network disabled in tests (FRED)")):
+                             side_effect=RuntimeError("network disabled in tests (FRED)")), \
+         unittest.mock.patch("due_diligence.tools.treasury.TreasuryAdapter.fetch_raw",
+                             side_effect=RuntimeError("network disabled in tests (Treasury)")):
         yield
 
 

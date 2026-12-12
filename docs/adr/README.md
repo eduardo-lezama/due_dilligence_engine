@@ -60,6 +60,7 @@ Cada ADR sigue: Status · Context · Decision · Consequences · Alternatives.
 | [043](ADR-043-block-a-robust-valuation-and-quality-signals.md) | Bloque A: base de 5 años, crecimiento por tendencia de ventas, tipo sin riesgo vivo, escenarios, scores contables, seguimiento de aciertos | Accepted | Bloque A |
 | [044](ADR-044-decision-by-expected-return-vs-hurdle.md) | Decisión por rentabilidad esperada frente a un listón explícito (sustituye en parte a ADR-041) | Accepted | Bloque B |
 | [045](ADR-045-one-page-report-and-shared-facts.md) | Informe de una página, hechos deterministas compartidos y comparables sugeridos | Accepted | Bloque B |
+| [046](ADR-046-normalized-ebit-and-measurability.md) | EBIT normalizado sin deterioros, ROIC no medible visible, aviso de pico contra la tendencia y tipo sin riesgo con segunda fuente | Accepted | Análisis reales 2026-12 |
 
 ## Cómo añadir un ADR
 1. Crear `ADR-NNN-slug.md` incrementando N.

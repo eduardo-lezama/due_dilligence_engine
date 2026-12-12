@@ -1,4 +1,4 @@
-"""Tests del adaptador FRED y del tipo sin riesgo vivo en el WACC (bloque A, A5, ADR-043)."""
+"""Tests de las fuentes del tipo sin riesgo (FRED, bloque A, A5, ADR-043; Tesoro, EC-117) y su uso en el WACC."""
 import unittest.mock
 
 import pytest
@@ -7,6 +7,7 @@ from due_diligence.agents.market import fetch_risk_free_rate
 from due_diligence.agents.valuation import suggest_wacc
 from due_diligence.schemas.base import FinancialsReport, MetricValue
 from due_diligence.tools.fred import FredAdapter
+from due_diligence.tools.treasury import TreasuryAdapter
 from due_diligence.tools.xbrl_extract import DataUnavailableError
 
 # Forma real del CSV (verificada en vivo el 2026-10-11): cabecera + "fecha,valor"; "." en festivos.
@@ -67,3 +68,33 @@ def test_suggest_wacc_without_live_rate_uses_static_default_and_says_so():
     w = suggest_wacc(_fin(), 1e11)
     assert w.cost_of_equity == pytest.approx(0.092)            # 4,2 % + 5,0 %
     assert "static default" in w.cost_of_equity_source
+
+
+# --- EC-117: segunda fuente del tipo sin riesgo (Tesoro de EE. UU.) ---
+
+# Cabecera y fila reales del CSV del Tesoro (2026-12-11); filas de la más reciente a la más antigua.
+_TREASURY_CSV = ('Date,"1 Mo","1.5 Month","2 Mo","3 Mo","4 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr",'
+                 '"10 Yr","20 Yr","30 Yr"\n'
+                 "12/10/2026,4.29,4.32,4.38,4.36,4.47,4.54,4.70,4.78,4.75,4.78,4.84,4.93,5.35,5.30\n"
+                 "12/09/2026,4.28,4.31,4.37,4.35,4.46,4.53,4.69,4.77,4.74,4.77,4.83,4.92,5.34,5.29\n")
+
+
+def test_treasury_parse_reads_the_10_year_column_by_name():
+    out = TreasuryAdapter.parse_latest_10y({"csv": _TREASURY_CSV})
+    assert out == {"value_pct": 4.93, "date": "2026-12-10", "series_id": "10y par yield"}
+
+
+def test_treasury_parse_skips_empty_cells_and_fails_loud_without_column():
+    csv = 'Date,"10 Yr"\n12/10/2026,\n12/09/2026,4.92\n'
+    assert TreasuryAdapter.parse_latest_10y({"csv": csv})["date"] == "2026-12-09"
+    with pytest.raises(DataUnavailableError, match="10 Yr"):
+        TreasuryAdapter.parse_latest_10y({"csv": 'Date,"5 Yr"\n12/10/2026,4.78\n'})
+
+
+@pytest.mark.real_fred_fetch
+def test_fetch_risk_free_rate_falls_back_to_treasury_when_fred_is_down():
+    """EC-117: FRED con timeout → el Tesoro, con su fuente en el MetricValue (no el 4,2 % estático)."""
+    with unittest.mock.patch.object(FredAdapter, "fetch_raw", side_effect=TimeoutError("read timed out")), \
+         unittest.mock.patch.object(TreasuryAdapter, "fetch_raw", return_value={"csv": _TREASURY_CSV}):
+        mv = fetch_risk_free_rate()
+    assert mv == MetricValue(value=4.93, unit="%", period="2026-12-10", source="US Treasury 10y par yield")

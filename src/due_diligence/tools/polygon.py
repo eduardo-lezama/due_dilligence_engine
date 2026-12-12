@@ -202,3 +202,23 @@ class PolygonAdapter:
             "company_name": company_name,
             "as_of_date": today,
         }
+
+    @staticmethod
+    def fetch_market_cap(ticker: str) -> Optional[float]:
+        """Solo la capitalización (TickerDetails): lo único que necesita el EV de un comparable.
+
+        Por qué existe: `fetch_market_data` hace 3 llamadas (cierre previo, 52 semanas de cierres diarios,
+        detalles). Con 5 comparables eran 15 llamadas seguidas y el plan de Polygon respondía 429; el precio
+        y el rango de 52 semanas de un comparable no se usan en ningún sitio. Una llamada por comparable.
+        None (con aviso) si no hay clave o si la llamada falla: el comparable queda sin dato de mercado.
+        """
+        if not settings.polygon_api_key:
+            log.warning("polygon_skipped", reason="POLYGON_API_KEY not configured")
+            return None
+        from polygon import RESTClient  # type: ignore[import]
+
+        try:
+            return RESTClient(api_key=settings.polygon_api_key).get_ticker_details(ticker).market_cap
+        except Exception as e:
+            log.warning("polygon_ticker_details_failed", ticker=ticker, error=str(e))
+            return None

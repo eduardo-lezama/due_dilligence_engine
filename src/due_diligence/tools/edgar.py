@@ -30,7 +30,7 @@ from typing import Any
 import structlog
 
 from due_diligence.config import settings
-from due_diligence.schemas.base import FinancialsReport, MetricValue
+from due_diligence.schemas.base import FinancialsReport, LtmBase, MetricValue
 from due_diligence.schemas.reports import QuarterlySnapshot
 # DataUnavailableError vive en la capa pura (xbrl_extract) y se re-exporta aquí para
 # mantener `from due_diligence.tools.edgar import DataUnavailableError` en todo el código.
@@ -48,6 +48,7 @@ from due_diligence.tools.xbrl_extract import (
     share_facts_from_xbrl_df,
 )
 from due_diligence.tools.accounting_scores import compute_accounting_scores, rows_from_raw
+from due_diligence.tools.ltm import interim_rows
 from due_diligence.utils.periods import align_by_period, fiscal_year
 
 log = structlog.get_logger()
@@ -86,6 +87,50 @@ def invested_capital(*, equity: float, total_debt: float, cash: float, total_ass
     if chosen <= 0 or (total_assets > 0 and chosen < _IC_MIN_SHARE_OF_ASSETS * total_assets):
         return None
     return chosen, method
+
+def _bridge_balance(annual: dict, quarterly: dict) -> tuple[dict, list[str]]:
+    """Balance del puente EV → equity con LTM (ADR-047): el del 10-Q, componente a componente.
+
+    I1 (revisión LTM): un saldo que el 10-K tiene y el 10-Q no etiqueta (deuda solo con dimensiones,
+    inversiones dentro de "otros activos" en un 10-Q condensado) NO pasa a 0: se mantiene el del 10-K y un aviso
+    lo dice. Si no, la deuda desaparecía y el patrimonio por acción salía sobrevalorado en silencio.
+    """
+    def present(item: dict | None) -> bool:
+        return bool(item) and item.get("value") is not None and item.get("source") != "absent"
+
+    bridge, kept = dict(annual), []
+    for key, item in quarterly.items():
+        if present(item):
+            bridge[key] = item
+        elif present(annual.get(key)) and annual[key]["value"] != 0:
+            kept.append(key)                       # se queda el del 10-K (ya está en `bridge`)
+        else:
+            bridge[key] = item                     # ninguno lo tiene: el "absent" del 10-Q
+    flags = ([f"bridge items not in the 10-Q, taken from the 10-K: {', '.join(kept)} (ADR-047)"]
+             if kept else [])
+    return bridge, flags
+
+
+def _parse_ltm(ltm_raw: dict) -> LtmBase:
+    """LtmBase desde raw["ltm"] construido (ADR-047). Capex e intereses en magnitud, como las series anuales."""
+    flows = ltm_raw["flows"]
+
+    def mv(item: dict, *, magnitude: bool = False) -> MetricValue:
+        return MetricValue(value=abs(item["value"]) if magnitude else item["value"], unit="USD",
+                           period=item["period"], source=item["source"])
+
+    ocf, capex = mv(flows["operating_cash_flow"]), mv(flows["capex"], magnitude=True)
+    return LtmBase(
+        period_end=date.fromisoformat(ltm_raw["period_end"]), span_days=ltm_raw["span_days"],
+        accession=ltm_raw["accession"], revenue=mv(flows["revenue"]),
+        operating_income=mv(flows["operating_income"]), operating_cash_flow=ocf, capex=capex,
+        free_cash_flow=MetricValue(value=ocf.value - capex.value, unit="USD", period=ocf.period,
+                                   source="calculated (LTM OCF − capex)"),
+        net_income=mv(flows["net_income"]) if "net_income" in flows else None,
+        interest_expense=mv(flows["interest_expense"], magnitude=True) if "interest_expense" in flows else None,
+        gross_profit=mv(flows["gross_profit"]) if "gross_profit" in flows else None,
+    )
+
 
 class EdgarAdapter:
     @staticmethod
@@ -153,8 +198,11 @@ class EdgarAdapter:
                         facts=EdgarFactsLookup(facts),
                         shares_outstanding=shares["shares_outstanding"],
                         as_converted_diluted=shares["as_converted_diluted"],
-                        share_flags=[shares["flag"]] if shares["flag"] else None)
-        log.info("edgar_fetch_complete", ticker=ticker, fy=raw["source_filing"])
+                        share_flags=[shares["flag"]] if shares["flag"] else None,
+                        # ADR-047: facts del último 10-Q (ya descargados, sin red extra) → base LTM.
+                        interim=interim_rows(facts.get_all_facts(), period_end))
+        log.info("edgar_fetch_complete", ticker=ticker, fy=raw["source_filing"],
+                 ltm=raw.get("ltm", {}).get("status"))
         return raw
 
     @staticmethod
@@ -297,6 +345,18 @@ class EdgarAdapter:
         )
         ic_value, ic_method = ic_res if ic_res else (0.0, None)
 
+        # --- Base LTM (ADR-047) ---
+        # Flujos de los últimos doce meses en su propio objeto (nunca dentro de las series anuales) y, para
+        # el puente EV → equity, el balance del 10-Q. El IC y el ROIC siguen en el balance anual (arriba).
+        ltm_raw = raw.get("ltm") or {}
+        ltm_status = ltm_raw.get("status", "")
+        ltm = _parse_ltm(ltm_raw) if ltm_status == "built" else None
+        bridge, bridge_flags = _bridge_balance(bs, ltm_raw["balance"]) if ltm is not None else (bs, [])
+        bridge_lease = bridge.get("finance_leases") or {"value": 0.0, "source": "absent"}
+        bridge_debt = (bridge["long_term_debt"]["value"] + bridge["short_term_debt"]["value"]
+                       + bridge_lease["value"])
+        bridge_period = bridge["cash_and_equivalents"]["period"]
+
         stockholders_equity_mv = (
             MetricValue(value=equity_value, unit="USD", period=period, source="XBRL")
             if se_raw else None
@@ -380,16 +440,18 @@ class EdgarAdapter:
             buybacks=buybacks_list,
             dividends=dividends_list,
             total_assets=_mv(bs["total_assets"]),
+            # Puente EV → equity: balance del 10-Q si hay LTM (ADR-047), si no el del 10-K.
             total_debt=MetricValue(
-                value=total_debt_value, unit="USD", period=period, source="XBRL"
+                value=bridge_debt, unit="USD", period=bridge_period,
+                source="10-Q" if ltm is not None else "XBRL",
             ),
             cash_and_equivalents=MetricValue(
-                value=cash_value, unit="USD", period=period,
-                source=bs["cash_and_equivalents"].get("source", "XBRL"),
+                value=bridge["cash_and_equivalents"]["value"], unit="USD", period=bridge_period,
+                source=bridge["cash_and_equivalents"].get("source", "XBRL"),
             ),
-            short_term_investments=_mv_opt(sti_item),
-            long_term_investments=_mv_opt(bs.get("long_term_investments")),
-            data_quality_flags=list(raw.get("data_quality_flags", [])),
+            short_term_investments=_mv_opt(bridge.get("short_term_investments")),
+            long_term_investments=_mv_opt(bridge.get("long_term_investments")),
+            data_quality_flags=list(raw.get("data_quality_flags", [])) + bridge_flags,
             # --- FCFF inputs (T8). Fixtures legacy sin estas claves → [] / None. ---
             # Magnitud (_mv_list_abs): el signo de intereses/SBC/D&A/principal varía por filer y
             # por versión de edgartools (5.5x devuelve flujos de caja con signo); el FCFF los
@@ -406,9 +468,11 @@ class EdgarAdapter:
             finance_lease_principal_payments=_mv_list_abs(annual.get("finance_lease_principal_payments", [])),
             operating_lease_liabilities=_mv_opt(bs.get("operating_lease_liabilities")),
             operating_rou_asset=_mv_opt(bs.get("operating_rou_asset")),
-            equity_method_investments=_mv_opt(bs.get("equity_method_investments")),
-            minority_interest=_mv_opt(bs.get("minority_interest")),
-            preferred_stock=_mv_opt(bs.get("preferred_stock")),
+            equity_method_investments=_mv_opt(bridge.get("equity_method_investments")),
+            minority_interest=_mv_opt(bridge.get("minority_interest")),
+            preferred_stock=_mv_opt(bridge.get("preferred_stock")),
+            ltm=ltm,
+            ltm_status=ltm_status,
             shares_outstanding=(
                 # Construcción condicional (EC-34): NO crear MetricValue con value=None.
                 # Si XBRL no reporta shares (small caps con dual-class como CRD.A, ADRs),

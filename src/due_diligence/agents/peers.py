@@ -31,6 +31,7 @@ from due_diligence.schemas.base import MetricValue
 from due_diligence.schemas.reports import PeerROIC, PeerValuation
 from due_diligence.tools.edgar import DataUnavailableError, EdgarAdapter
 from due_diligence.tools.polygon import PolygonAdapter
+from due_diligence.utils.periods import current
 
 log = structlog.get_logger()
 
@@ -119,8 +120,10 @@ def _build_peer_valuations(reports: list) -> list[PeerValuation]:
             log.warning("peer_valuation_no_market_data", peer=rep.ticker)
             continue
 
-        ebit: float | None = rep.operating_income[0].value if rep.operating_income else None
-        fcf: float | None = rep.free_cash_flow[0].value if rep.free_cash_flow else None
+        # ADR-047: EBIT y FCF actuales (LTM si el comparable lo tiene): mismo criterio que el sujeto.
+        ebit_mv, fcf_mv = current(rep, "operating_income"), current(rep, "free_cash_flow")
+        ebit: float | None = ebit_mv.value if ebit_mv is not None else None
+        fcf: float | None = fcf_mv.value if fcf_mv is not None else None
         debt: float = rep.total_debt.value if rep.total_debt is not None else 0.0
         # cash_and_equivalents es SOLO caja desde H1 (EC-81); STI/LTI/NCI/preferentes van aparte.
         cash: float = rep.cash_and_equivalents.value if rep.cash_and_equivalents is not None else 0.0

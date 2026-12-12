@@ -121,7 +121,8 @@ def _build_critic_prompt(state: AnalysisState) -> str:
                 financials.total_debt.value, financials.cash_and_equivalents.value,
                 sti=_v(financials.short_term_investments), lt_investments=_v(financials.long_term_investments),
                 minority_interest=_v(financials.minority_interest), preferred=_v(financials.preferred_stock))
-            lines.append(f"Net claims (debt + NCI + preferred − cash − STI − LTI): {fmt_usd(claims)}")
+            lines.append(f"Net claims (debt + NCI + preferred − cash − STI − LTI): {fmt_usd(claims)} "
+                         f"(as of {financials.cash_and_equivalents.period})")   # I4: 10-K o 10-Q (ADR-047)
         lines.append("")
 
     filings = state.get("filings")  # type: ignore[typeddict-item]

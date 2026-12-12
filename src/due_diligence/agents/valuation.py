@@ -50,7 +50,7 @@ from statistics import quantiles
 
 from due_diligence.schemas.reports import DcfScenario, FcffBreakdown, ValuationInput, ValuationReport, PeerValuation
 from due_diligence.utils.formatting import fmt_usd
-from due_diligence.utils.periods import cagr_by_fiscal_years, latest_vs_trend, least_squares_growth
+from due_diligence.utils.periods import cagr_by_fiscal_years, current, latest_vs_trend, least_squares_growth
 # Aritmética enterprise pura (ADR-033): este módulo orquesta, valuation_math calcula.
 from due_diligence.agents.valuation_math import (
     BETA_DEFAULT,
@@ -92,6 +92,8 @@ _MAX_AUTO_GROWTH = 0.15
 # EC-116: umbral del aviso de base en pico — ventas del último año más de un 15 % sobre su propia
 # tendencia log-lineal (el mismo 15 % que antes se aplicaba, mal, sobre la mediana de 5 años).
 _PEAK_ABOVE_TREND = 0.15
+# ADR-047 (D3): más días que un trimestre (91) + plazo del 10-Q (45) + margen → la base anual es vieja.
+_STALE_BASE_DAYS = 150
 # Años de la base normalizada no cíclica (mediana del margen FCFF): mismos que el EPV (EBIT 5 años).
 _NORMALIZATION_YEARS = 5
 # Bloque B (B1): búsqueda de la rentabilidad implícita del accionista. Por encima del 60 % la cifra
@@ -498,13 +500,22 @@ def suggest_wacc(financials, market_cap: Optional[float], *, size_premium: bool 
     ke_src = f"{ke_src}; Rf source: {rf_label}"
     # Cobertura EBIT/intereses del MISMO ejercicio: interest_expense[0] puede ser de otro año si la
     # serie tiene huecos (revisión final H1, #4). Sin intereses de ese año → Kd por defecto.
-    ebit_mv = financials.operating_income[0] if financials.operating_income else None
-    ebit = ebit_mv.value if ebit_mv is not None else None
-    interest = (next((m.value for m in financials.interest_expense if m.period == ebit_mv.period), None)
-                if ebit_mv is not None else None)
-    # Serie por año (T9) primero; el punto del balance como fallback; sin deuda → 0 (peso 0).
-    debt_latest = (financials.total_debt_series[0].value if financials.total_debt_series
-                   else (financials.total_debt.value if financials.total_debt else 0.0))
+    ltm = financials.ltm
+    if ltm is not None and ltm.interest_expense is not None:
+        # ADR-047: cobertura del periodo LTM (EBIT e intereses de los mismos doce meses).
+        ebit, interest = ltm.operating_income.value, ltm.interest_expense.value
+    else:
+        ebit_mv = financials.operating_income[0] if financials.operating_income else None
+        ebit = ebit_mv.value if ebit_mv is not None else None
+        interest = (next((m.value for m in financials.interest_expense if m.period == ebit_mv.period), None)
+                    if ebit_mv is not None else None)
+    # Peso de la deuda: el balance del puente (10-Q con LTM, ADR-047); sin LTM, la serie por año (T9) y
+    # el punto del balance como fallback; sin deuda → 0 (peso 0).
+    if ltm is not None and financials.total_debt is not None:
+        debt_latest = financials.total_debt.value
+    else:
+        debt_latest = (financials.total_debt_series[0].value if financials.total_debt_series
+                       else (financials.total_debt.value if financials.total_debt else 0.0))
     kd, kd_src = estimate_pre_tax_cost_of_debt(ebit=ebit, interest_expense=interest, rf=rf_pct / 100)
     return compute_wacc(ke_pct / 100, kd, MARGINAL_TAX_RATE, market_cap, max(debt_latest, 0.0),
                         cost_of_equity_source=f"CAPM: {ke_src}", cost_of_debt_source=kd_src)
@@ -700,7 +711,7 @@ def _normalized_ebit(financials, cyc: Optional[CyclicalityAssessment]) -> tuple[
     if financials is None or not financials.revenue:
         return None, ""
     if cyc is not None and cyc.is_cyclical and cyc.median_margin is not None:
-        return cyc.median_margin * financials.revenue[0].value, f"mid_cycle_margin_{cyc.years}y"
+        return cyc.median_margin * _current_revenue(financials), f"mid_cycle_margin_{cyc.years}y"
     margins = [m for _, m in _operating_margins(financials, max_years=_NORMALIZATION_YEARS)]
     if len(margins) < 3:
         return None, ""
@@ -711,7 +722,7 @@ def _normalized_ebit(financials, cyc: Optional[CyclicalityAssessment]) -> tuple[
         # se usa el EBIT del último año (comportamiento anterior al bloque B) y la ciclicidad ya lo marca
         # como `loss_making` (revisión de código del bloque B, #7).
         return None, ""
-    return med * financials.revenue[0].value, f"ebit_margin_median_{len(margins)}y"
+    return med * _current_revenue(financials), f"ebit_margin_median_{len(margins)}y"
 
 
 def _compute_near_term_growth(
@@ -924,6 +935,22 @@ def _compute_magic_formula_rank(
 # Helpers del plano enterprise (T12a, ADR-033)
 # ---------------------------------------------------------------------------
 
+def _current_revenue(financials) -> float:
+    """Ventas que escalan la base normalizada: LTM si existe (ADR-047), si no las del último ejercicio.
+
+    La MEDIANA de márgenes sigue saliendo de ejercicios completos; solo la escala es la actual.
+    """
+    mv = current(financials, "revenue")
+    assert mv is not None   # los llamadores comprueban antes que hay ventas
+    return mv.value
+
+
+def _revenue_label(financials) -> str:
+    """Texto de la escala para la fuente de la base: "LTM revenue (to 2026-10-04)" o "latest revenue"."""
+    return (f"LTM revenue (to {financials.ltm.period_end.isoformat()})" if financials.ltm is not None
+            else "latest revenue")
+
+
 def _latest(series) -> Optional[float]:
     """Valor más reciente de una serie MetricValue (index 0 = latest), o None."""
     return series[0].value if series else None
@@ -1031,7 +1058,7 @@ def _fcff_margin_history(financials, tax_rate: float, *, cyclical: bool = False
 
 
 def _dcf_scenarios(margins: list[float], revenue: list[MetricValue], *, g_base: float,
-                   cyclical: bool, value_fn) -> list[DcfScenario]:
+                   cyclical: bool, value_fn, latest_revenue: Optional[float] = None) -> list[DcfScenario]:
     """Tres escenarios del DCF a partir de la historia de la propia empresa (A3, ADR-043).
 
     Solo varían los dos supuestos que tienen historia; WACC y terminal ya tienen su tabla de
@@ -1068,7 +1095,8 @@ def _dcf_scenarios(margins: list[float], revenue: list[MetricValue], *, g_base: 
         bound = lambda g: max(_MIN_NEAR_TERM_GROWTH, min(_MAX_AUTO_GROWTH, g))  # noqa: E731
         hist = [bound(r[0]) for n in (3, 5, 10) if (r := cagr_by_fiscal_years(revenue, max_years=n))]
         g_low, g_high = min([g_base, *hist]), max([g_base, *hist])
-    latest_revenue = revenue[0].value
+    # Escala de los tres escenarios = la del titular (LTM si existe, ADR-047); el CAGR sigue en `revenue`.
+    latest_revenue = revenue[0].value if latest_revenue is None else latest_revenue
     out = []
     for name, margin, g in (("bear", p25, g_low), ("base", p50, g_base), ("bull", p75, g_high)):
         scale = margin / p50 if p50 > 0 else 1.0
@@ -1108,14 +1136,20 @@ def _build_fcff(financials, tax_rate: float, *, cyclical: bool = False,
     margins, year_gaps = _fcff_margin_history(financials, tax_rate, cyclical=cyclical)
     if cyclical and len(margins) >= 5 and financials.revenue:
         mid = median(margins)
-        return (latest, mid * financials.revenue[0].value, missing, year_gaps,
-                f"mid-cycle median FCFF margin ({len(margins)}y) × latest revenue = {mid:.1%}")
+        return (latest, mid * _current_revenue(financials), missing, year_gaps,
+                f"mid-cycle median FCFF margin ({len(margins)}y) × {_revenue_label(financials)} = {mid:.1%}")
     if len(margins) >= 3 and financials.revenue:
         n = len(margins)          # 3–5 años (window ya acota a _NORMALIZATION_YEARS)
         median_margin = median(margins)
-        base = median_margin * financials.revenue[0].value
+        base = median_margin * _current_revenue(financials)
         return (latest, base, missing, year_gaps,
-                f"median FCFF margin ({n}y) × latest revenue = {median_margin:.1%}")
+                f"median FCFF margin ({n}y) × {_revenue_label(financials)} = {median_margin:.1%}")
+    if financials.ltm is not None and financials.revenue and financials.revenue[0].value > 0:
+        # I6 (revisión LTM): la base se capitaliza desde el 10-Q y el puente usa su balance; el flujo también
+        # tiene que ser de ese periodo → margen FCFF del último ejercicio × ventas LTM.
+        margin = latest.fcff / financials.revenue[0].value
+        return (latest, margin * _current_revenue(financials), missing, latest_gaps,
+                f"latest FY FCFF margin × {_revenue_label(financials)} = {margin:.1%}")
     return latest, latest.fcff, missing, latest_gaps, "latest FY FCFF"
 
 
@@ -1459,23 +1493,30 @@ def _extract_financial_inputs(financials: Optional[FinancialsReport]) -> _Financ
     gross_profit_latest: Optional[float] = None
 
     if financials is not None:
-        if financials.free_cash_flow:
-            base_fcf = financials.free_cash_flow[0].value
-            fcf_period = financials.free_cash_flow[0].period
+        # ADR-047: EBIT, beneficio y FCF "actuales" (EV/EBIT, P/E, EV/FCFF) son LTM si existe, vía `current`.
+        if (fcf_mv := current(financials, "free_cash_flow")) is not None:
+            base_fcf = fcf_mv.value
+            fcf_period = fcf_mv.period
         if financials.operating_cash_flow:
-            fcf_period = financials.operating_cash_flow[0].period   # periodo del FCFF
-        if financials.operating_income:
-            ebit = financials.operating_income[0].value
-        if financials.net_income:
-            net_income = financials.net_income[0].value
+            fcf_period = financials.operating_cash_flow[0].period   # periodo del FCFF (desglose anual)
+        if financials.ltm is not None:
+            fcf_period = financials.ltm.revenue.period              # la base se escala con el LTM
+        if (ebit_mv := current(financials, "operating_income")) is not None:
+            ebit = ebit_mv.value
+        if (ni_mv := current(financials, "net_income")) is not None:
+            net_income = ni_mv.value
         if financials.total_debt is not None:
             total_debt = financials.total_debt.value
         if financials.cash_and_equivalents is not None:
             # SOLO caja desde T6 (EC-81); STI y LTI se restan UNA vez en el bridge de abajo.
             cash = financials.cash_and_equivalents.value
         if financials.revenue:
-            revenue_latest = financials.revenue[0].value
-        if financials.gross_profit:
+            revenue_latest = _current_revenue(financials)
+        # I3 (revisión LTM): margen bruto = bruto / ventas del MISMO periodo. Con LTM, el bruto LTM o ninguno;
+        # el del ejercicio sobre ventas LTM infravaloraba el margen y disparaba en falso el aviso EC-65.
+        if financials.ltm is not None:
+            gross_profit_latest = financials.ltm.gross_profit.value if financials.ltm.gross_profit else None
+        elif financials.gross_profit:
             gross_profit_latest = financials.gross_profit[0].value
     return _FinancialInputs(base_fcf, ebit, net_income, total_debt, cash, fcf_period,
                             revenue_latest, gross_profit_latest)
@@ -1544,9 +1585,15 @@ def _build_enterprise_plane(financials: Optional[FinancialsReport], fin: _Financ
 
     # Capitalización desde el cierre fiscal (revisión M5): los flujos se descuentan al cierre,
     # pero el precio es de hoy → EV × (1+WACC)^(días/365). Mismo factor para DCF, EPV y reverse.
+    # ADR-047: con LTM los flujos de la base acaban en la fecha del 10-Q, no en el cierre del ejercicio.
     days_since_fye = 0
     if financials is not None and params.assumptions.valuation_date is not None:
-        days_since_fye = max((params.assumptions.valuation_date - financials.as_of_date).days, 0)
+        base_end = financials.ltm.period_end if financials.ltm is not None else financials.as_of_date
+        days_since_fye = max((params.assumptions.valuation_date - base_end).days, 0)
+        # D3 (ADR-047): base anual vieja sin LTM → aviso visible (el informe y el Expert lo leen).
+        if financials.ltm is None and financials.ltm_status and days_since_fye > _STALE_BASE_DAYS:
+            notes.append(f"⚠️ Stale annual base: the valuation uses a 10-K {days_since_fye} days old and no "
+                         f"LTM could be built ({financials.ltm_status}).")
     capitalization = (1 + params.wacc) ** (days_since_fye / 365)
     return _EnterprisePlane(
         tax_rate=tax_rate, tax_rate_source=tax_rate_source, cyclicality=cyclicality,
@@ -1775,7 +1822,9 @@ def _run_dcf(financials: Optional[FinancialsReport], fin: _FinancialInputs, plan
                                nopat_base=base.terminal_nopat)
         ev = comps.enterprise_value * plane.capitalization
         if plane.days_since_fye > 0:
-            notes.append(f"ℹ️ EV capitalized {plane.days_since_fye} days from fiscal year-end to valuation date.")
+            base_end = (f"the LTM period end ({financials.ltm.period_end.isoformat()})"
+                        if financials is not None and financials.ltm is not None else "fiscal year-end")
+            notes.append(f"ℹ️ EV capitalized {plane.days_since_fye} days from {base_end} to valuation date.")
         bridge = equity_bridge(
             ev, **plane.claims_kwargs,
             lease_liabilities=_mv_val(financials.operating_lease_liabilities) if financials is not None else None,
@@ -1994,7 +2043,8 @@ def _compute_dcf_scenarios(financials: Optional[FinancialsReport], plane: _Enter
         ps_s = round(per_share(eq, share_count), 2)
         return ps_s, _upside_pct(ps_s, price)
 
-    return _dcf_scenarios(margins, financials.revenue, g_base=near_term_growth,
+    return _dcf_scenarios(margins, financials.revenue, latest_revenue=_current_revenue(financials),
+                          g_base=near_term_growth,
                           cyclical=plane.is_cyclical, value_fn=_scenario_value)
 
 

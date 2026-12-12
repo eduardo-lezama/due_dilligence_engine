@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from due_diligence.utils.formatting import fmt_usd
-from due_diligence.utils.periods import fiscal_year
+from due_diligence.utils.periods import current, fiscal_year
 
 # Tolerancia de la etiqueta de tendencia del ROIC: un cambio menor que el 5 % del nivel de partida
 # (o que 1 pp si el nivel es casi 0) es ESTABLE.
@@ -287,9 +287,11 @@ def relative_section(state) -> Section:
         sec.rows.append(("EV/EBIT vs peer median", f"{subj:.1f}x vs {med:.1f}x ({subj / med - 1:+.0%})"))
     yields = [pv.fcf_yield_pct for pv in peers if pv.fcf_yield_pct is not None]
     fin, market = state.get("financials"), state.get("market")
-    if (yields and fin is not None and fin.free_cash_flow and market is not None and market.market_cap
-            and market.market_cap.value and fin.free_cash_flow[0].value > 0):
-        subj_y = fin.free_cash_flow[0].value / market.market_cap.value * 100
+    # I2 (revisión LTM): el FCF del sujeto con la MISMA base que el de los comparables (`current`: LTM si existe).
+    subj_fcf = current(fin, "free_cash_flow") if fin is not None else None
+    if (yields and subj_fcf is not None and market is not None and market.market_cap
+            and market.market_cap.value and subj_fcf.value > 0):
+        subj_y = subj_fcf.value / market.market_cap.value * 100
         sec.rows.append(("FCF yield vs peer median", f"{subj_y:.1f}% vs {statistics.median(yields):.1f}%"))
     if valuation is not None and not valuation.stub and valuation.magic_formula_rank is not None:
         ranked = [pv for pv in peers if pv.mf_rank is not None]
@@ -345,6 +347,20 @@ def changes_section(previous: Optional[dict], *, verdict: Optional[str], price: 
         sec.notes.append(f"The previous analysis used an older methodology "
                          f"({previous.get('methodology_version') or 'pre-H1'}): only price and verdict are comparable.")
     return sec
+
+
+def valuation_base_row(financials) -> Optional[tuple[str, str]]:
+    """Qué periodo escala la valoración (ADR-047): LTM hasta el último 10-Q o el 10-K, con el motivo.
+
+    None sin financials o con raws anteriores al LTM (sin estado): no se afirma nada que no se midió.
+    """
+    if financials is None or not financials.ltm_status:
+        return None
+    if financials.ltm is not None:
+        ltm = financials.ltm
+        return ("Valuation base", f"LTM to {ltm.period_end.isoformat()} (10-K + 10-Q year-to-date, "
+                                  f"{ltm.span_days} days; balance sheet at that date)")
+    return ("Valuation base", f"10-K fiscal year (no LTM: {financials.ltm_status})")
 
 
 def market_snapshot_rows(valuation, market) -> list[tuple[str, str]]:

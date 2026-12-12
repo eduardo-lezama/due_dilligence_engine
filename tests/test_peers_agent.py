@@ -20,10 +20,10 @@ def test_peers_node_fetches_financials_for_each_peer(mocker):
     """Con dos peers, devuelve dos FinancialsReport."""
     from due_diligence.agents.peers import peers_node
 
-    fake_rep_msft = MagicMock()
+    fake_rep_msft = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep_msft.ticker = "MSFT"
     fake_rep_msft.roic_series = []  # sin ROIC — evita construcción de PeerROIC con MagicMock
-    fake_rep_googl = MagicMock()
+    fake_rep_googl = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep_googl.ticker = "GOOGL"
     fake_rep_googl.roic_series = []
 
@@ -67,7 +67,7 @@ def test_peers_node_logs_and_skips_failing_peer(mocker):
     from due_diligence.agents.peers import peers_node
     from due_diligence.tools.edgar import DataUnavailableError
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "MSFT"
     fake_rep.roic_series = []
 
@@ -92,7 +92,7 @@ def test_peers_node_injects_peer_roic_into_competitive(mocker):
     from due_diligence.schemas.reports import CompetitiveReport
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "LRCX"
     fake_rep.roic_series = [
         MetricValue(value=0.28, unit="ratio", period="FY2025", source="calculated"),
@@ -141,7 +141,7 @@ def test_peers_node_sic_mismatch_surfaced_to_state(mocker):
 
     mocker.patch("due_diligence.agents.peers._get_sic", side_effect=mock_sic)
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "CF"
     fake_rep.roic_series = []
     mocker.patch(
@@ -174,7 +174,7 @@ def test_peers_node_sic_mismatch_different_industry_group(mocker):
 
     mocker.patch("due_diligence.agents.peers._get_sic", side_effect=mock_sic)
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "MSFT"
     fake_rep.roic_series = []
     mocker.patch("due_diligence.agents.peers.EdgarAdapter.fetch_raw", return_value={"ticker": "MSFT"})
@@ -193,7 +193,7 @@ def test_peers_node_skips_unexpected_exception(mocker):
     """Excepción inesperada en un peer se omite sin abortar el batch."""
     from due_diligence.agents.peers import peers_node
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "GOOGL"
     fake_rep.roic_series = []
 
@@ -264,7 +264,7 @@ def test_build_peer_valuations_computes_ev_ebit_and_fcf_yield(mocker):
     from due_diligence.agents.peers import _build_peer_valuations
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "MSFT"
     fake_rep.roic_series = [
         MetricValue(value=0.341, unit="ratio", period="FY2025", source="calculated")
@@ -307,7 +307,7 @@ def test_build_peer_valuations_handles_no_market_cap(mocker):
     from due_diligence.agents.peers import _build_peer_valuations
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "FOREIGN_CO"
     fake_rep.roic_series = [
         MetricValue(value=0.15, unit="ratio", period="FY2025", source="calculated")
@@ -332,7 +332,7 @@ def test_build_peer_valuations_handles_negative_fcf(mocker):
     from due_diligence.agents.peers import _build_peer_valuations
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "REINVEST_CO"
     fake_rep.roic_series = [
         MetricValue(value=0.158, unit="ratio", period="FY2025", source="calculated")
@@ -370,7 +370,7 @@ def test_build_peer_valuations_handles_nonpositive_ebit(mocker):
     from due_diligence.agents.peers import _build_peer_valuations
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "LOSS_CO"
     fake_rep.roic_series = [
         MetricValue(value=0.05, unit="ratio", period="FY2025", source="calculated")
@@ -405,7 +405,7 @@ def test_peers_node_returns_peer_valuations_in_output(mocker):
     from due_diligence.agents.peers import peers_node
     from due_diligence.schemas.base import MetricValue
 
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "MSFT"
     fake_rep.roic_series = [
         MetricValue(value=0.341, unit="ratio", period="FY2025", source="calculated")
@@ -457,7 +457,7 @@ def test_build_peer_valuations_subtracts_sti_once_via_net_claims(mocker):
     from due_diligence.schemas.base import MetricValue
 
     mv = lambda v: MetricValue(value=v, unit="USD", period="FY2025", source="XBRL")  # noqa: E731
-    fake_rep = MagicMock()
+    fake_rep = MagicMock(ltm=None)  # FinancialsReport.ltm por defecto (ADR-047)
     fake_rep.ticker = "PEER"
     fake_rep.roic_series = [MetricValue(value=0.2, unit="ratio", period="FY2025", source="calculated")]
     fake_rep.operating_income = [mv(100.0)]

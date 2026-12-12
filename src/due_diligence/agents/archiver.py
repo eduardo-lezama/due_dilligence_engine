@@ -37,6 +37,7 @@ from due_diligence.config import settings
 from due_diligence.graph.state import AnalysisState
 from due_diligence.llm.client import get_client
 from due_diligence.utils.formatting import fmt_usd as _fmt_usd
+from due_diligence.utils.periods import current
 
 log = structlog.get_logger()
 
@@ -272,7 +273,10 @@ def _render_front_page(state, synthesis, valuation, previous, *, as_of, run_id, 
     if decision is not None:
         lines += _render_decision_rows(decision)
     lines += [f"| {k} | {v} |" for k, v in report_facts.market_snapshot_rows(valuation, market)]
-    lines += [f"| 10-K as of | {as_of} |", f"| Analysis date | {today} |", f"| Run ID | {run_id} |", ""]
+    lines.append(f"| 10-K as of | {as_of} |")
+    if (base := report_facts.valuation_base_row(state.get("financials"))) is not None:
+        lines.append(f"| {base[0]} | {base[1]} |")      # ADR-047: LTM o 10-K, con el motivo
+    lines += [f"| Analysis date | {today} |", f"| Run ID | {run_id} |", ""]
     if decision is not None:
         lines += _render_decision_notes(decision)
     if ok and synthesis.verdict_rationale:
@@ -744,11 +748,9 @@ def _render_peer_relative_valuation(state: AnalysisState) -> list[str]:
 
     # Compute subject FCF yield from raw data (FCF / market_cap * 100)
     subj_fcf_yield = "N/A"
-    if (
-        financials and financials.free_cash_flow
-        and market and market.market_cap and market.market_cap.value
-    ):
-        fcf_val = financials.free_cash_flow[0].value
+    subj_fcf = current(financials, "free_cash_flow") if financials else None   # I2: misma base que los peers
+    if subj_fcf is not None and market and market.market_cap and market.market_cap.value:
+        fcf_val = subj_fcf.value
         mkt_val = market.market_cap.value
         if fcf_val > 0 and mkt_val > 0:
             subj_fcf_yield = f"{fcf_val / mkt_val * 100:.1f}%"

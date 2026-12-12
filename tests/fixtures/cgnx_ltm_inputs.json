@@ -1,0 +1,3217 @@
+{
+ "ticker": "CGNX",
+ "fy_label": "FY2025",
+ "fy_end": "2025-12-31",
+ "annual": {
+  "revenue": [
+   {
+    "value": 994359000.0,
+    "period": "FY2025",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 914515000.0,
+    "period": "FY2024",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 837547000.0,
+    "period": "FY2023",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 1006090000.0,
+    "period": "FY2022",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 1037098000.0,
+    "period": "FY2021",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 811020000.0,
+    "period": "FY2020",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 725625000.0,
+    "period": "FY2019",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 806338000.0,
+    "period": "FY2018",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 747950000.0,
+    "period": "FY2017",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "value": 520753000.0,
+    "period": "FY2016",
+    "source": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   }
+  ],
+  "operating_income": [
+   {
+    "value": 162566000.0,
+    "period": "FY2025",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 115065000.0,
+    "period": "FY2024",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 130702000.0,
+    "period": "FY2023",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 246229000.0,
+    "period": "FY2022",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 315101000.0,
+    "period": "FY2021",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 170529000.0,
+    "period": "FY2020",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 142602000.0,
+    "period": "FY2019",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 221142000.0,
+    "period": "FY2018",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 259319000.0,
+    "period": "FY2017",
+    "source": "OperatingIncomeLoss"
+   },
+   {
+    "value": 160784000.0,
+    "period": "FY2016",
+    "source": "OperatingIncomeLoss"
+   }
+  ],
+  "operating_cash_flow": [
+   {
+    "value": 245514000.0,
+    "period": "FY2025",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 149081000.0,
+    "period": "FY2024",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 112916000.0,
+    "period": "FY2023",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 243406000.0,
+    "period": "FY2022",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 314065000.0,
+    "period": "FY2021",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 242400000.0,
+    "period": "FY2020",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 253225000.0,
+    "period": "FY2019",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 223454000.0,
+    "period": "FY2018",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 224323000.0,
+    "period": "FY2017",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "value": 182081000.0,
+    "period": "FY2016",
+    "source": "NetCashProvidedByUsedInOperatingActivities"
+   }
+  ],
+  "capex": [
+   {
+    "value": 8743000.0,
+    "period": "FY2025",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 15043000.0,
+    "period": "FY2024",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 23077000.0,
+    "period": "FY2023",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 19667000.0,
+    "period": "FY2022",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 15455000.0,
+    "period": "FY2021",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 13303000.0,
+    "period": "FY2020",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 21745000.0,
+    "period": "FY2019",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 37095000.0,
+    "period": "FY2018",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 28754000.0,
+    "period": "FY2017",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   },
+   {
+    "value": 12816000.0,
+    "period": "FY2016",
+    "source": "PaymentsToAcquirePropertyPlantAndEquipment"
+   }
+  ],
+  "net_income": [
+   {
+    "value": 114442000.0,
+    "period": "FY2025",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 106171000.0,
+    "period": "FY2024",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 113234000.0,
+    "period": "FY2023",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 215525000.0,
+    "period": "FY2022",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 279881000.0,
+    "period": "FY2021",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 176186000.0,
+    "period": "FY2020",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 203865000.0,
+    "period": "FY2019",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 219267000.0,
+    "period": "FY2018",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 177178000.0,
+    "period": "FY2017",
+    "source": "NetIncomeLoss"
+   },
+   {
+    "value": 149572000.0,
+    "period": "FY2016",
+    "source": "NetIncomeLoss"
+   }
+  ],
+  "interest_expense": []
+ },
+ "impairments": [
+  {
+   "value": 8709000.0,
+   "period": "FY2022",
+   "source": "AssetImpairmentCharges"
+  },
+  {
+   "value": 19571000.0,
+   "period": "FY2020",
+   "source": "ImpairmentOfIntangibleAssetsExcludingGoodwill"
+  },
+  {
+   "value": 469000.0,
+   "period": "FY2017",
+   "source": "GoodwillAndIntangibleAssetImpairment"
+  }
+ ],
+ "impairment_average": 2874900.0,
+ "rows": [
+  {
+   "concept": "AccountsPayableCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 50203000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccountsPayableCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 74708000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccountsReceivableNetCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 146713000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccountsReceivableNetCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 216720000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccruedIncomeTaxesCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 9141000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccruedIncomeTaxesCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 10627000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccruedLiabilitiesCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 91397000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccruedLiabilitiesCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 88618000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "start": null,
+   "end": "2025-12-31",
+   "value": -53496000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+   "start": null,
+   "end": "2026-10-04",
+   "value": -56970000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdditionalPaidInCapitalCommonStock",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 1138708000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdditionalPaidInCapitalCommonStock",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 1310477000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 34649000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 12416000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 34291000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 11146000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllocatedShareBasedCompensationExpense",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 34649000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllocatedShareBasedCompensationExpense",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 12416000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllocatedShareBasedCompensationExpense",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 34291000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllocatedShareBasedCompensationExpense",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 11146000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllowanceForDoubtfulAccountsReceivableCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 728000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AllowanceForDoubtfulAccountsReceivableCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 781000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AmortizationOfIntangibleAssets",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 7945000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AmortizationOfIntangibleAssets",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 7098000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 10210000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 9361000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 1827000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 1650000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Assets",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 2016555000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Assets",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 2276467000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AssetsCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 697246000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AssetsCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 1151834000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedGainBeforeTax",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 3316000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedGainBeforeTax",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedLossBeforeTax",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 529000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleDebtSecuritiesAccumulatedGrossUnrealizedLossBeforeTax",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 6134000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleSecuritiesDebtMaturitiesWithinOneYearFairValue",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 997000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleSecuritiesDebtSecurities",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 151289000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 74037000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 997000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CapitalizedContractCostGross",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 10592000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CapitalizedContractCostGross",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 16834000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashAndCashEquivalentsAtCarryingValue",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 262925000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashAndCashEquivalentsAtCarryingValue",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 694695000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": null,
+   "end": "2024-12-31",
+   "value": 186094000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": null,
+   "end": "2025-09-28",
+   "value": 245898000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 262925000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 694695000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 59804000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 431770000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockDividendsPerShareCashPaid",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.24,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockDividendsPerShareCashPaid",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 0.08,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockDividendsPerShareCashPaid",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 0.255,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockDividendsPerShareCashPaid",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 0.085,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockParOrStatedValuePerShare",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.002,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockParOrStatedValuePerShare",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.002,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesAuthorized",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 300000000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesAuthorized",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 300000000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesIssued",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 166997000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesIssued",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 168372000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesOutstanding",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 166997000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockSharesOutstanding",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 168372000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockValueOutstanding",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 334000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CommonStockValueOutstanding",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 337000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ComprehensiveIncomeNetOfTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 108375000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ComprehensiveIncomeNetOfTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 9261000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ComprehensiveIncomeNetOfTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 205806000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ComprehensiveIncomeNetOfTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 90310000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ContractWithCustomerLiabilityCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 21094000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ContractWithCustomerLiabilityCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 42450000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSold",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 242532000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSold",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 89602000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSold",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 254632000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSold",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 91644000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleAllowanceForCreditLoss",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleAllowanceForCreditLoss",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 26594000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLonger",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 3162000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 456000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerAccumulatedLoss",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 274000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 30602000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12Months",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 147130000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 73000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsAccumulatedLoss",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 5860000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedGain",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 173000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedGain",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 116000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedGain",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 28000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedGain",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedLoss",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -23000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedLoss",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": -20000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedLoss",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2412000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedLoss",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -2412000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleUnrealizedLossPosition",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 57196000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleUnrealizedLossPosition",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 150292000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 529000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleUnrealizedLossPositionAccumulatedLoss",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 6134000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredIncomeTaxAssetsNet",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 383272000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredIncomeTaxAssetsNet",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 374517000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredIncomeTaxLiabilitiesNet",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 250512000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredIncomeTaxLiabilitiesNet",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 243132000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenue",
+   "start": null,
+   "end": "2024-12-31",
+   "value": 25035000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenue",
+   "start": null,
+   "end": "2025-09-28",
+   "value": 23767000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenue",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 21094000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenue",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 42450000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenueAdditions",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 18103000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenueAdditions",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 37614000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenueRevenueRecognized1",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 19956000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenueRevenueRecognized1",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 16788000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Depreciation",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 15521000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Depreciation",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 13837000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeAssetCollateralObligationToReturnCashOffset",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeAssetCollateralObligationToReturnCashOffset",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeAssets",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 791000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeAssets",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 2015000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeFairValueOfDerivativeAsset",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 791000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeFairValueOfDerivativeAsset",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 2015000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeFairValueOfDerivativeLiability",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 367000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeFairValueOfDerivativeLiability",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 1455000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeLiabilities",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 367000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeLiabilities",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 1455000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeLiabilityCollateralRightToReclaimCashOffset",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DerivativeLiabilityCollateralRightToReclaimCashOffset",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DividendsCash",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 40424000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DividendsCash",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 13443000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DividendsCash",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 42763000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DividendsCash",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 14309000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareBasic",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.49,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareBasic",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 0.11,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareBasic",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 1.25,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareBasic",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 0.5,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareDiluted",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.48,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareDiluted",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 0.1,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareDiluted",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 1.23,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EarningsPerShareDiluted",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 0.5,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectiveIncomeTaxRateContinuingOperations",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.41,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectiveIncomeTaxRateContinuingOperations",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 0.72,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectiveIncomeTaxRateContinuingOperations",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 0.18,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectiveIncomeTaxRateContinuingOperations",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 0.18,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 10765000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 760000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 48981000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsAccumulatedAmortization",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 46616000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsAccumulatedAmortization",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 51605000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsGross",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 127716000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsGross",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 114900000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsNet",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 81100000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "FiniteLivedIntangibleAssetsNet",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 63295000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ForeignCurrencyTransactionGainLossBeforeTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -3116000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ForeignCurrencyTransactionGainLossBeforeTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 840000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ForeignCurrencyTransactionGainLossBeforeTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2951000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ForeignCurrencyTransactionGainLossBeforeTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -744000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GainLossOnSaleOfBusiness",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GainLossOnSaleOfBusiness",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -1539000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GainLossOnSaleOfInvestments",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 150000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GainLossOnSaleOfInvestments",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2384000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Goodwill",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 386279000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Goodwill",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 386105000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GoodwillForeignCurrencyTranslationGainLoss",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 367000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GrossProfit",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 499489000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GrossProfit",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 187290000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GrossProfit",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 618455000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GrossProfit",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 221743000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 138723000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 62863000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 254347000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 103290000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeTaxExpenseBenefit",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 56945000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeTaxExpenseBenefit",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 45199000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeTaxExpenseBenefit",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 45067000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncomeTaxExpenseBenefit",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 18470000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccountsPayable",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 6927000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccountsPayable",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 24280000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccountsReceivable",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 9414000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccountsReceivable",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 68373000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccruedLiabilities",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 10529000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccruedLiabilities",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -1277000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccruedTaxesPayable",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -23238000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInAccruedTaxesPayable",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 1340000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInContractWithCustomerLiability",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -13816000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInContractWithCustomerLiability",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 4265000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInDeferredIncomeTaxes",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -37741000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInDeferredIncomeTaxes",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -3616000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInDeferredRevenue",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -1500000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInDeferredRevenue",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 20847000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInInventories",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -11878000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInInventories",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 24066000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInOtherOperatingCapitalNet",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -758000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInOtherOperatingCapitalNet",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 300000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -8855000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 9378000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryFinishedGoodsNetOfReserves",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 57595000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryFinishedGoodsNetOfReserves",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 70888000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryNet",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 137889000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryNet",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 158453000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryRawMaterialsNetOfReserves",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 75417000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryRawMaterialsNetOfReserves",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 81164000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryWorkInProcessNetOfReserves",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 4877000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InventoryWorkInProcessNetOfReserves",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 6401000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InvestmentIncomeNonoperating",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 12227000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InvestmentIncomeNonoperating",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 4197000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InvestmentIncomeNonoperating",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 13285000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "InvestmentIncomeNonoperating",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 3358000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Liabilities",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 524654000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "Liabilities",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 554977000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilitiesAndStockholdersEquity",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 2016555000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilitiesAndStockholdersEquity",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 2276467000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilitiesCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 183551000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilitiesCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 228717000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilityForUncertainTaxPositionsNoncurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 24269000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LiabilityForUncertainTaxPositionsNoncurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 23000000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LongTermInvestments",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 305339000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "LongTermInvestments",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 150292000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInFinancingActivities",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -169197000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInFinancingActivities",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -11659000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInInvestingActivities",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 47624000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInInvestingActivities",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 222008000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 170612000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 220661000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetIncomeLoss",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 81778000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetIncomeLoss",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 17664000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetIncomeLoss",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 209280000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NetIncomeLoss",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 84820000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "NumberOfReportableSegments",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 1.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingIncomeLoss",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 127290000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingIncomeLoss",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 57765000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingIncomeLoss",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 246212000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingIncomeLoss",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 100822000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseLiabilityCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 11716000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseLiabilityCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 12314000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseLiabilityNoncurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 64870000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseLiabilityNoncurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 58048000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseRightOfUseAsset",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 72310000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OperatingLeaseRightOfUseAsset",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 66153000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherAssetsNoncurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 4994000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherAssetsNoncurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 4551000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeAvailableforsaleSecuritiesAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 5108000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeAvailableforsaleSecuritiesAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 709000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeAvailableforsaleSecuritiesAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -6745000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeAvailableforsaleSecuritiesAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -3533000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 21489000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": -9112000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 3271000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeForeignCurrencyTransactionAndTranslationAdjustmentNetOfTaxPortionAttributableToParent",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 9023000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 21489000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": -9112000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 3271000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 9023000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 26597000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": -8403000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -3474000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 5490000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIForSaleOfSecuritiesNetOfTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 150000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIForSaleOfSecuritiesNetOfTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 96000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIForSaleOfSecuritiesNetOfTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2384000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeLossReclassificationAdjustmentFromAOCIForSaleOfSecuritiesNetOfTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -2412000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 5258000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 805000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -9129000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodNetOfTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -5945000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 1667000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 232000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2175000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherComprehensiveIncomeUnrealizedHoldingGainLossOnSecuritiesArisingDuringPeriodTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -1140000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherLiabilitiesNoncurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 1452000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherLiabilitiesNoncurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 2080000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherNonoperatingIncomeExpense",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 2322000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherNonoperatingIncomeExpense",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 61000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherNonoperatingIncomeExpense",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2199000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "OtherNonoperatingIncomeExpense",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -146000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsForRepurchaseOfCommonStock",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 126233000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsForRepurchaseOfCommonStock",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 105231000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsOfDividendsCommonStock",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 40424000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsOfDividendsCommonStock",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 42763000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsToAcquireInvestments",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 249471000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsToAcquireInvestments",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 156234000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 6147000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 6928000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockParOrStatedValuePerShare",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.01,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockParOrStatedValuePerShare",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.01,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesAuthorized",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 400000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesAuthorized",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 400000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesIssued",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesIssued",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesOutstanding",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockSharesOutstanding",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockValueOutstanding",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PreferredStockValueOutstanding",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PrepaidExpenseAndOtherAssetsCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 58702000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PrepaidExpenseAndOtherAssetsCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 68206000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProceedsFromDivestitureOfBusinesses",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 0.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProceedsFromDivestitureOfBusinesses",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 11519000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProceedsFromSaleMaturityAndCollectionsOfInvestments",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 303242000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProceedsFromSaleMaturityAndCollectionsOfInvestments",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 373651000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrual",
+   "start": null,
+   "end": "2024-12-31",
+   "value": 5140000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrual",
+   "start": null,
+   "end": "2025-09-28",
+   "value": 5464000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrual",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 5474000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrual",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 6491000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrualPayments",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 2457000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrualPayments",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 3120000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrualWarrantiesIssued",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 2771000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProductWarrantyAccrualWarrantiesIssued",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 4137000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PropertyPlantAndEquipmentNet",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 86015000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PropertyPlantAndEquipmentNet",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 79720000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PurchaseCommitmentRemainingMinimumAmountCommitted",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 64337000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ResearchAndDevelopmentExpense",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 102910000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ResearchAndDevelopmentExpense",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 35081000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ResearchAndDevelopmentExpense",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 103313000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ResearchAndDevelopmentExpense",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 33897000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RetainedEarningsAccumulatedDeficit",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 406355000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RetainedEarningsAccumulatedDeficit",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 467646000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 742021000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 276892000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 873087000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 313387000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "SellingGeneralAndAdministrativeExpense",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 269289000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "SellingGeneralAndAdministrativeExpense",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 94444000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "SellingGeneralAndAdministrativeExpense",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 268930000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "SellingGeneralAndAdministrativeExpense",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 87024000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 1669000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 30000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 330000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriod",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 4000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageExercisePrice",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 12.14,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageExercisePrice",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 17.03,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageExercisePrice",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 22.17,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageExercisePrice",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 25.94,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2024-12-31",
+   "value": 1517505000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2025-06-29",
+   "value": 1506057000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2025-09-28",
+   "value": 1489636000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 1491901000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2026-07-05",
+   "value": 1629555000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockholdersEquity",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 1721490000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockOptionPlanExpense",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 34649000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockOptionPlanExpense",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 34291000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "UnbilledReceivablesCurrent",
+   "start": null,
+   "end": "2025-12-31",
+   "value": 16980000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "UnbilledReceivablesCurrent",
+   "start": null,
+   "end": "2026-10-04",
+   "value": 12763000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberDilutedSharesOutstandingAdjustment",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 1183000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberDilutedSharesOutstandingAdjustment",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 1483000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberDilutedSharesOutstandingAdjustment",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 2483000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberDilutedSharesOutstandingAdjustment",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 2718000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 169507000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 169323000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 169860000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 171027000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfSharesOutstandingBasic",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 168324000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfSharesOutstandingBasic",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 167840000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfSharesOutstandingBasic",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 167377000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "WeightedAverageNumberOfSharesOutstandingBasic",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 168309000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DeferredRevenueRefundPayments1",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 265000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RealizedInvestmentGainsLosses",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 150000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RealizedInvestmentGainsLosses",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 96000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RealizedInvestmentGainsLosses",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": -2384000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "RealizedInvestmentGainsLosses",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -2412000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StandardProductWarrantyAccrualForeignCurrencyTranslationGainLoss",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": -10000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSoldDepreciationAndAmortization",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 9267000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSoldDepreciationAndAmortization",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 3105000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSoldDepreciationAndAmortization",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 9186000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "CostOfGoodsAndServicesSoldDepreciationAndAmortization",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 3083000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockRepurchasedAndRetiredDuringPeriodValue",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 126233000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockRepurchasedAndRetiredDuringPeriodValue",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "value": 24000000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "StockRepurchasedAndRetiredDuringPeriodValue",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 105231000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "GoodwillWrittenOffRelatedToSaleOfBusinessUnit",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 541000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsForOtherOperatingActivities",
+   "start": "2025-01-01",
+   "end": "2025-09-28",
+   "value": 433000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "PaymentsForOtherOperatingActivities",
+   "start": "2026-01-01",
+   "end": "2026-10-04",
+   "value": 818000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "DebtSecuritiesAvailableForSaleRealizedGainLoss",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": -2407000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  },
+  {
+   "concept": "ProceedsFromSaleOfAvailableForSaleSecuritiesDebt",
+   "start": "2026-07-06",
+   "end": "2026-10-04",
+   "value": 330000000.0,
+   "accession": "0000851205-26-000082",
+   "filed": "2026-11-05"
+  }
+ ],
+ "expected_status": "built"
+}

@@ -577,34 +577,48 @@ _INTANGIBLE_PARTS = ("ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwi
 _IMPAIRMENT_AGGREGATES = ("GoodwillAndIntangibleAssetImpairment", "AssetImpairmentCharges")
 
 
+IMPAIRMENT_CONCEPTS: tuple[str, ...] = (tuple(c[0] for c in _IMPAIRMENT_COMPONENTS) + _INTANGIBLE_PARTS
+                                         + _IMPAIRMENT_AGGREGATES)
+
+
+def combine_impairments(values: dict[str, float]) -> tuple[float, str] | None:
+    """Deterioro total de UN periodo (EC-114): max(suma de componentes disjuntos, cada agregado).
+
+    `values`: concepto → importe del periodo (solo los presentes). Componentes: fondo de comercio +
+    intangibles (el total; sus partes solo si falta) + activos tangibles. Agregados:
+    `GoodwillAndIntangibleAssetImpairment`, `AssetImpairmentCharges`. Devuelve (importe, conceptos usados)
+    o None sin importe > 0. Una sola regla para los ejercicios (resolve_impairments) y el LTM (tools/ltm).
+    """
+    values = {c: v for c, v in values.items() if v is not None and v > 0}
+    used = {c[0]: values[c[0]] for c in _IMPAIRMENT_COMPONENTS if c[0] in values}
+    if "ImpairmentOfIntangibleAssetsExcludingGoodwill" not in used:   # el total manda; no se suman ambos
+        used |= {c: values[c] for c in _INTANGIBLE_PARTS if c in values}
+    candidates = [(sum(used.values()), " + ".join(used))] if used else []
+    candidates += [(values[c], c) for c in _IMPAIRMENT_AGGREGATES if c in values]
+    return max(candidates, key=lambda c: c[0]) if candidates else None
+
+
 def resolve_impairments(dfs: tuple[pd.DataFrame, ...], facts: FactsLookup,
                         labels: list[str]) -> list[dict]:
-    """Deterioro total por año (EC-114): max(suma de componentes disjuntos, cada agregado).
+    """Deterioro total por año (EC-114), con la regla anti doble conteo de `combine_impairments`.
 
-    Componentes: fondo de comercio + intangibles (o sus partes) + activos tangibles. Agregados:
-    `GoodwillAndIntangibleAssetImpairment`, `AssetImpairmentCharges` (suele vivir en el estado de flujos).
     Solo años con importe > 0; `source` lista los conceptos usados. Devuelve la serie desc por año.
     """
-    def per_year(concept: str) -> dict[str, float]:
-        return {i["period"]: i["value"] for i in merge_annual((concept,), dfs, facts, labels)
-                if i["value"] is not None and i["value"] > 0}
-
-    components = {c[0]: per_year(c[0]) for c in _IMPAIRMENT_COMPONENTS}
-    parts = [per_year(c) for c in _INTANGIBLE_PARTS]
-    aggregates = {c: per_year(c) for c in _IMPAIRMENT_AGGREGATES}
-    intangible_total = "ImpairmentOfIntangibleAssetsExcludingGoodwill"
-
+    by_concept = {c: {i["period"]: i["value"] for i in merge_annual((c,), dfs, facts, labels)}
+                  for c in IMPAIRMENT_CONCEPTS}
     out: list[dict] = []
     for label in labels:
-        used = {c: v[label] for c, v in components.items() if label in v}
-        if intangible_total not in used:   # el total manda; las partes solo si falta (no se suman ambos)
-            used |= {c: p[label] for c, p in zip(_INTANGIBLE_PARTS, parts) if label in p}
-        candidates = [(sum(used.values()), " + ".join(used))] if used else []
-        candidates += [(v[label], c) for c, v in aggregates.items() if label in v]
-        if candidates:
-            value, source = max(candidates, key=lambda c: c[0])
-            out.append({"value": value, "period": label, "source": source})
+        hit = combine_impairments({c: v[label] for c, v in by_concept.items() if label in v})
+        if hit is not None:
+            out.append({"value": hit[0], "period": label, "source": hit[1]})
     return out
+
+
+def impairment_average(ebit: list[dict], impairments: list[dict]) -> float | None:
+    """Media anual de los deterioros de la ventana (los años de la serie de EBIT), o None si no hay."""
+    periods = {item["period"] for item in ebit}
+    in_window = [i["value"] for i in impairments if i["period"] in periods]
+    return sum(in_window) / len(ebit) if in_window else None
 
 
 def normalize_impairments(ebit: list[dict], impairments: list[dict]) -> tuple[list[dict], list[str]]:
@@ -619,11 +633,11 @@ def normalize_impairments(ebit: list[dict], impairments: list[dict]) -> tuple[li
     Año a año por etiqueta FY. Cada `source` lo marca y un flag visible lista importes y media, para que
     informe y Value Expert sepan que el EBIT no es el reportado. Sin deterioros en la ventana → intacta.
     """
+    avg = impairment_average(ebit, impairments)
+    if avg is None:
+        return ebit, []
     periods = {item["period"] for item in ebit}
     imp_by = {i["period"]: i["value"] for i in impairments if i["period"] in periods}
-    if not imp_by:
-        return ebit, []
-    avg = sum(imp_by.values()) / len(ebit)
     out = [{**item, "value": item["value"] + imp_by.get(item["period"], 0.0) - avg,
             "source": f"{item['source']} (impairments normalized)"} for item in ebit]
     listed = ", ".join(f"{p} {fmt_usd(v)}" for p, v in sorted(imp_by.items(), reverse=True))
@@ -842,7 +856,8 @@ def resolve_sti(lookup: Lookup, period: str, cash: dict | None) -> dict:
     de las notas en raw facts se sumaría otra vez). Para EV e IC es neutro: lo que se resta es
     caja + STI, el mismo total.
     """
-    if cash and cash["source"].removeprefix("facts:") == CASH_COMBINED:
+    # La fuente puede venir con prefijo de procedencia ("facts:", "10-Q:" en el LTM): se compara el concepto.
+    if cash and cash["source"].rsplit(":", 1)[-1] == CASH_COMBINED:
         return {"value": 0.0, "period": period, "source": f"included in {CASH_COMBINED}"}
     return lookup(STI) or {"value": 0.0, "period": period, "source": "absent"}
 
@@ -1073,11 +1088,12 @@ def _with_as_converted(series: list[dict], as_converted: float | None, fy_label:
 def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
               bs_df: pd.DataFrame, cf_df: pd.DataFrame, facts: FactsLookup,
               shares_outstanding: float | None, as_converted_diluted: float | None = None,
-              share_flags: list[str] | None = None) -> dict[str, Any]:
+              share_flags: list[str] | None = None, interim: list[dict] | None = None) -> dict[str, Any]:
     """Ensambla el dict raw (contrato de parse_financials) desde DataFrames puros.
 
     `shares_outstanding`, `as_converted_diluted` y `share_flags` vienen de resolve_filing_shares
-    (último 10-K, EC-101).
+    (último 10-K, EC-101). `interim`: facts del último 10-Q (`ltm.interim_rows`) para la base LTM
+    (ADR-047); None = raw sin LTM (fixtures anteriores: los casos congelados no cambian).
 
     Invariante: la etiqueta del 10-K == la columna más reciente de los estados;
     si difieren mezclaríamos años → DataUnavailableError (fail loud, EC-87).
@@ -1143,12 +1159,29 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
     basic, basic_split_flags = adjust_for_splits(extract_annual(BASIC_W, (inc_df,), facts, labels),
                                                  "basic weighted shares")
     flags += diluted_split_flags + basic_split_flags
-    operating_income, operating_income_flags = resolve_operating_income(inc_df, facts, labels)
+    reported_ebit, operating_income_flags = resolve_operating_income(inc_df, facts, labels)
     # EC-114: EBIT normalizado sin deterioros. Se ajusta aquí, en la frontera, para que TODOS los
     # consumidores (ROIC, EV/EBIT, cobertura, EPV, ciclicidad, comparables) vean el mismo EBIT.
     impairments = resolve_impairments(dfs, facts, labels)
-    operating_income, impairment_flags = normalize_impairments(operating_income, impairments)
+    operating_income, impairment_flags = normalize_impairments(reported_ebit, impairments)
     flags += operating_income_flags + impairment_flags
+    ocf = merge_annual(OCF_CONCEPTS, (cf_df,), facts, labels)        # EC-90: año a año
+    capex = merge_annual(CAPEX_CONCEPTS, (cf_df,), facts, labels)    # EC-90: año a año
+    net_income = resolve_net_income(inc_df, facts, labels)           # EC-103: año a año, ProfitLoss
+    interest_expense = extract_annual(INTEREST_EXPENSE, dfs, facts, labels)
+    gross_profit = fill(annual_series(inc_df, ("GrossProfit",)))
+    # ADR-047: base LTM con el EBIT REPORTADO (cada término con su concepto) y la MISMA media de deterioros.
+    ltm = None
+    if interim is not None:
+        # Import local: tools.ltm importa de este módulo (resolve_debt, combine_impairments…).
+        from due_diligence.tools.ltm import build_ltm
+        ltm = build_ltm(interim, annual={"revenue": revenue, "operating_income": reported_ebit,
+                                         "operating_cash_flow": ocf, "capex": capex, "net_income": net_income,
+                                         "interest_expense": interest_expense, "gross_profit": gross_profit},
+                        fy_label=fy_label, fy_end=period_end, impairments=impairments,
+                        impairment_average=impairment_average(reported_ebit, impairments),
+                        window_years=len(reported_ebit))
+        flags += ltm.get("flags", [])
     if flags:
         log.warning("balance_data_quality_flags", ticker=ticker, flags=flags)
 
@@ -1187,12 +1220,12 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
         # Cada serie anual pasa por backfill_gaps (EC-88): huecos interiores desde raw facts.
         "annual": {
             "revenue": revenue,  # ya rellenado arriba (rejilla de etiquetas)
-            "gross_profit": fill(annual_series(inc_df, ("GrossProfit",))),
+            "gross_profit": gross_profit,
             "operating_income": operating_income,  # EC-107 (huecos derivados) + EC-114 (sin deterioros)
             "impairment_charges": impairments,     # EC-114: lo sumado de vuelta; ajusta también el tipo efectivo
-            "net_income": resolve_net_income(inc_df, facts, labels),  # EC-103: año a año, ProfitLoss
-            "operating_cash_flow": merge_annual(OCF_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año
-            "capex": merge_annual(CAPEX_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año
+            "net_income": net_income,
+            "operating_cash_flow": ocf,
+            "capex": capex,
             # Para ROIC: impuesto + pretax permiten el tipo efectivo por año.
             "income_tax": fill(annual_series(inc_df, ("IncomeTaxExpenseBenefit",))),
             "pretax_income": fill(annual_series(inc_df, PRETAX_CONCEPTS)),
@@ -1200,7 +1233,7 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
             "buybacks": merge_annual(BUYBACK_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año
             "dividends": merge_annual(DIVIDEND_CONCEPTS, (cf_df,), facts, labels),  # EC-90: año a año
             # --- Inputs FCFF (T8): misma rejilla de etiquetas que el revenue ---
-            "interest_expense": extract_annual(INTEREST_EXPENSE, dfs, facts, labels),
+            "interest_expense": interest_expense,
             "interest_income": extract_annual(INTEREST_INCOME, dfs, facts, labels),
             "sbc": extract_annual(SBC, (cf_df, inc_df), facts, labels),
             "depreciation_amortization": extract_annual(DA, (cf_df, inc_df), facts, labels),
@@ -1230,6 +1263,7 @@ def build_raw(*, ticker: str, cik: str, period_end: date, inc_df: pd.DataFrame,
         # Identidades contables rotas / inferencias: llegan al FinancialsReport y al report.
         "data_quality_flags": flags,
         "balance_history": history,
+        **({"ltm": ltm} if ltm is not None else {}),
         "shares": {"shares_outstanding": {
             "value": float(shares_outstanding) if shares_outstanding is not None else None,
             "period": fy_label, "source": "dei:EntityCommonStockSharesOutstanding"}},

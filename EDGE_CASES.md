@@ -893,3 +893,8 @@ Formato corto desde el bloque B: síntoma → causa → fix. El commit se locali
 - **Síntoma** (2026-12-11): el WACC sugerido bajó 0,7–0,8 pp en todas las empresas (CGNX 10 % → 9,2 %) sin ningún cambio en sus datos.
 - **Causa**: FRED dio timeouts de 20 s de forma persistente y el sistema cayó al 4,2 % estático ("as of 2026-05"), frente al 4,93 % real. Era visible en el desglose del WACC, pero cambiaba los precios de entrada de toda la sesión.
 - **Fix**: `tools/treasury.py`, el CSV diario del Tesoro (fuente original de DGS10, sin clave) como segunda fuente en `market.fetch_risk_free_rate`, con la fuente en el `MetricValue`. El estático queda solo si fallan las dos.
+
+### EC-118 — Valoración con un 10-K de 11 meses (CGNX, ACMR, VICR, OC, CALM)
+- **Síntoma**: "EV capitalized 344 days" en todos los informes de diciembre; CGNX con EV/EBIT 45× cuando su último trimestre tuvo 101 M$ de EBIT; ACMR con la caja y los minoritarios de antes de su ampliación; CALM valorada con el EBIT del pico del ciclo.
+- **Causa**: toda la valoración salía del último 10-K; los 10-Q solo llegaban como texto al Value Expert.
+- **Fix**: base LTM (ADR-047), `tools/ltm.py`, = ejercicio + YTD − YTD anterior del mismo 10-Q, con balance del 10-Q en el puente y un único acceso `utils.periods.current`. Fallo encontrado al verificar con datos reales: `interim_rows` filtraba por fecha TODAS las filas y descartaba el comparativo del año anterior (acaba antes del cierre); ninguna de las 8 empresas construía el LTM hasta corregirlo.

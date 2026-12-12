@@ -137,3 +137,18 @@ def _log_linear_fit(series: list[MetricValue], max_years: int,
         return None
     slope = sum((y - mx) * (v - my) for y, v in pts) / sxx
     return slope, my - slope * mx, y0, min(y for y, _ in pts)
+
+
+def current(financials, field: str):
+    """Valor "actual" de un flujo: el LTM si existe (ADR-047); si no, el último ejercicio de la serie.
+
+    Único acceso para los usos que dependen del AHORA (escala de la base del DCF y del EPV, múltiplos,
+    cobertura de intereses, comparables). La historia (medianas, tendencias, ciclicidad, scores) NO pasa
+    por aquí: sigue leyendo las series anuales. Devuelve un MetricValue (su `period` dice "LTM …" o "FY…")
+    o None si no hay dato.
+    """
+    ltm = getattr(financials, "ltm", None)
+    if ltm is not None and getattr(ltm, field, None) is not None:
+        return getattr(ltm, field)
+    series = getattr(financials, field, None) or []
+    return series[0] if series else None

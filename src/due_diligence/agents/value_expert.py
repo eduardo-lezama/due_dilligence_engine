@@ -314,7 +314,12 @@ def _format_context(state: AnalysisState) -> str:
         # datos trimestrales más recientes (quarterly update, press releases).
         from datetime import date as _date
         staleness_days = (_date.today() - financials.as_of_date).days
-        if staleness_days > 180:
+        if financials.ltm is not None:
+            # ADR-047 (I4): la valoración ya usa los últimos doce meses; el aviso de "datos viejos" no la describe.
+            lines.append(
+                f"Valuation base: LTM to {financials.ltm.period_end} (10-K + 10-Q year-to-date). Multiples, "
+                f"the DCF scale and the balance sheet (debt, cash) are at that date; annual lines are fiscal years.")
+        elif staleness_days > 180:
             lines.append(
                 f"⚠️ DATA STALENESS WARNING: the 10-K data below is {staleness_days} days old "
                 f"(as-of {financials.as_of_date}). If a QUARTERLY UPDATE section appears below, "
@@ -333,6 +338,14 @@ def _format_context(state: AnalysisState) -> str:
         if financials.free_cash_flow:
             fcf = financials.free_cash_flow[0]
             lines.append(f"Free Cash Flow: {_fmt_usd(fcf.value)} ({fcf.period})")
+        if (ltm := financials.ltm) is not None:
+            # I4: las cifras sobre las que se calculan EV/EBIT, P/E y la escala del DCF (mismo periodo).
+            lines.append(f"Revenue, LTM: {_fmt_usd(ltm.revenue.value)} ({ltm.revenue.period})")
+            lines.append(f"Operating Income (EBIT), LTM: {_fmt_usd(ltm.operating_income.value)} "
+                         f"({ltm.operating_income.period})")
+            if ltm.net_income is not None:
+                lines.append(f"Net Income, LTM: {_fmt_usd(ltm.net_income.value)} ({ltm.net_income.period})")
+            lines.append(f"Free Cash Flow, LTM: {_fmt_usd(ltm.free_cash_flow.value)} ({ltm.free_cash_flow.period})")
 
         # Reinvestment rate (MCE-22) — precomputado para §5 Growth & Reinvestment.
         # Capex / OCF dice qué proporción del cash generado se reinvierte vs se devuelve.
@@ -374,13 +387,16 @@ def _format_context(state: AnalysisState) -> str:
             else:
                 lines.append("Incremental ROIC: n/m (ΔIC too small or balance history unavailable) "
                              "— do not infer reinvestment quality")
+        # I4: el balance puntual lleva su fecha (10-K o 10-Q con LTM, ADR-047).
         if financials.total_debt is not None:
-            lines.append(f"Total Debt: {_fmt_usd(financials.total_debt.value)}")
+            lines.append(f"Total Debt: {_fmt_usd(financials.total_debt.value)} ({financials.total_debt.period})")
         if financials.cash_and_equivalents is not None:
             # Desde H1 (EC-81) cash_and_equivalents es SOLO caja; STI en línea propia.
-            lines.append(f"Cash (ex-STI): {_fmt_usd(financials.cash_and_equivalents.value)}")
+            lines.append(f"Cash (ex-STI): {_fmt_usd(financials.cash_and_equivalents.value)} "
+                         f"({financials.cash_and_equivalents.period})")
         if financials.short_term_investments is not None:
-            lines.append(f"Short-term investments: {_fmt_usd(financials.short_term_investments.value)}")
+            lines.append(f"Short-term investments: {_fmt_usd(financials.short_term_investments.value)} "
+                         f"({financials.short_term_investments.period})")
 
         # Capital returns (ADR-023, EC-19) — central para tesis value investing.
         # MUST aparecer en §4 Financial Quality del Expert.

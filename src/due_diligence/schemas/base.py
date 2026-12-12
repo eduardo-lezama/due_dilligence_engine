@@ -85,6 +85,25 @@ class AccountingScores(BaseModel):
     sloan_accruals: ScoreResult
 
 
+class LtmBase(BaseModel):
+    """Últimos doce meses hasta el último 10-Q (ADR-047): ejercicio + YTD − YTD anterior.
+
+    Solo los flujos que fijan la escala actual y los múltiplos; la historia (medianas, tendencias,
+    scores) sigue en las series anuales. Se lee a través de `utils.periods.current`, nunca a mano.
+    """
+    period_end: date
+    span_days: int                  # ~365; 357–378 con calendarios de 52/53 semanas
+    accession: str                  # 10-Q de donde salen los dos YTD y el balance
+    revenue: MetricValue
+    operating_income: MetricValue   # normalizado por deterioros como la serie anual (EC-114)
+    operating_cash_flow: MetricValue
+    capex: MetricValue              # magnitud (≥ 0), como la serie anual
+    free_cash_flow: MetricValue     # OCF − capex del mismo periodo LTM
+    net_income: Optional[MetricValue] = None
+    interest_expense: Optional[MetricValue] = None   # magnitud; cobertura de intereses del WACC
+    gross_profit: Optional[MetricValue] = None       # control de calidad del FCF (EC-65) en el mismo periodo
+
+
 class FinancialsReport(BaseModel):
     """Reporte financiero completo de EDGAR XBRL (100% determinista)."""
     ticker: str  # Ticker de la empresa
@@ -150,6 +169,11 @@ class FinancialsReport(BaseModel):
     # EC-115: ejercicios con IC ≤ 5 % de los activos (más caja e inversiones que capital, o negocio
     # financiado por clientes y proveedores): el ROIC no es medible, pero el año no se omite en silencio.
     roic_not_meaningful: list[str] = Field(default_factory=list)  # etiquetas FY, desc
+
+    # --- Base LTM (ADR-047). Si existe, los campos puntuales del balance (deuda, caja, inversiones,
+    # minoritarios, preferentes) son los del 10-Q: `period` y `source` de cada uno lo dicen. ---
+    ltm: Optional[LtmBase] = None
+    ltm_status: str = ""    # "built" o el motivo por el que no hay LTM (visible en el informe)
     incremental_roic: Optional[MetricValue] = None  # ΔNOPAT/ΔIC ≤3 años, period "FY2022→FY2025"; None = n/m
     # Series de balance por año (mismas etiquetas FY, index 0 = latest). Las consume suggest_wacc (T11).
     total_debt_series: list[MetricValue] = Field(default_factory=list)
